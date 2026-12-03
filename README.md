@@ -169,6 +169,15 @@ příkazů a herních mechanik je dostupný v dokumentu
 
 Týmový projekt studentů VŠE v Praze.
 
+## Autoři
+
+Týmový projekt studentů VŠE v Praze.
+
+- Lukáš Uher
+- Matyáš Hlinka
+- Jan Švarc
+- Matouš Fürst
+
 ## Další vývoj
 
 Dokumentace i automatické testy budou průběžně
