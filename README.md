@@ -1,1 +1,1 @@
-# Projektova.prace
+Toto je popis naší práce
