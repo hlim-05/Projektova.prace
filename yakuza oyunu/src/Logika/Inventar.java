@@ -1,3 +1,5 @@
+package Logika;
+
 import java.util.ArrayList;
 
 public class Inventar {
@@ -15,7 +17,7 @@ public class Inventar {
         return null;
     }
     public String obsahuje() {
-        String vypis = "Inventar obsahuje: ";
+        String vypis = "Logika.Inventar obsahuje: ";
         for (String predmet : inventar) {
             vypis += predmet + " ";
         }

@@ -1,4 +1,6 @@
-public class hra {
+package Logika;
+
+public class Hra {
     Inventar inventar = new Inventar();
     public String zpracuj(String radek) {
         try {
