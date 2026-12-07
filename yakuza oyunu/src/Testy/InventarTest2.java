@@ -1,7 +1,7 @@
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-public class InventarTest {
+public class InventarTest2 {
 
     @Test
     void testPrazdnyInventar() {
