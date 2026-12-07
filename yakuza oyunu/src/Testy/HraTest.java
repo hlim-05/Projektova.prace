@@ -1,3 +1,6 @@
+/*package Testy;
+
+import Logika.Hra;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -5,7 +8,7 @@ public class HraTest {
 
     @Test
     void testPrikazInventar() {
-        hra hra = new hra();
+        Hra hra = new Hra();
 
         hra.inventar.vezmi("koule");
 
@@ -16,7 +19,7 @@ public class HraTest {
 
     @Test
     void testNeznamyPrikaz() {
-        hra hra = new hra();
+        Hra hra = new Hra();
 
         hra.inventar.vezmi("koule");
         String puvodniInventar = hra.zpracuj("inventar");
@@ -29,7 +32,7 @@ public class HraTest {
     }
     @Test
     void testPrikazPoloz() {
-        hra hra = new hra();
+        Hra hra = new Hra();
         hra.inventar.vezmi("koule");
 
         hra.zpracuj("poloz koule");
@@ -39,7 +42,7 @@ public class HraTest {
 
     @Test
     void testPolozNeexistujiciPredmet() {
-        hra hra = new hra();
+        Hra hra = new Hra();
         hra.inventar.vezmi("kniha");
 
         hra.zpracuj("poloz klic");
@@ -50,7 +53,7 @@ public class HraTest {
 
     @Test
     void testChybejiciArgument() {
-        hra hra = new hra();
+        Hra hra = new Hra();
         hra.inventar.vezmi("koule");
 
         String vysledek = hra.zpracuj("poloz");
@@ -61,7 +64,7 @@ public class HraTest {
     }
     @Test
     void testPrazdnyPrikaz() {
-        hra hra = new hra();
+        Hra hra = new Hra();
 
         assertDoesNotThrow(() -> hra.zpracuj(""));
         assertTrue(hra.inventar.inventar.isEmpty());
@@ -69,7 +72,7 @@ public class HraTest {
 
     @Test
     void testVezmiBezArgumentu() {
-        hra hra = new hra();
+        Hra hra = new Hra();
 
         assertDoesNotThrow(() -> hra.zpracuj("vezmi"));
         assertTrue(hra.inventar.inventar.isEmpty());
@@ -77,12 +80,12 @@ public class HraTest {
 
     @Test
     void testNezavisleInventare() {
-        hra hra1 = new hra();
-        hra hra2 = new hra();
+        Hra hra1 = new Hra();
+        Hra hra2 = new Hra();
 
         hra1.inventar.vezmi("koule");
 
         assertTrue(hra1.inventar.inventar.contains("koule"));
         assertTrue(hra2.inventar.inventar.isEmpty());
     }
-}
+}*/

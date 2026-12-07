@@ -1,0 +1,34 @@
+package Logika;
+
+public class Predmet {
+
+    private final String klicoveSlovo;
+    private final String nazev;
+    private final String popis;
+    private final boolean lzeVzit;
+    private final String pouzitiNa;
+    private final boolean zmiziPoPouziti;
+    private final String textPoProzkoumani;
+
+    public Predmet(String klicoveSlovo, String nazev, String popis, boolean lzeVzit, String pouzitiNa, boolean zmiziPoPouziti, String textPoProzkoumani) {
+        this.klicoveSlovo = klicoveSlovo;
+        this.nazev = nazev;
+        this.popis = popis;
+        this.lzeVzit = lzeVzit;
+        this.pouzitiNa = pouzitiNa;
+        this.zmiziPoPouziti = zmiziPoPouziti;
+        this.textPoProzkoumani = textPoProzkoumani;
+    }
+
+    public String getKlicoveSlovo() {
+        return klicoveSlovo;
+    }
+
+    public String getNazev() {
+        return nazev;
+    }
+
+    public boolean lzeVzit() {
+        return lzeVzit;
+    }
+}

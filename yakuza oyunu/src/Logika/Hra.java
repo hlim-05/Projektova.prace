@@ -2,19 +2,36 @@ package Logika;
 
 public class Hra {
     Inventar inventar = new Inventar();
+    Lokace lokace;
+    public Hra(){
+        System.out.println(System.getProperty("user.dir"));
+        NacitaniDat nacitac = new NacitaniDat();
+        try {
+            nacitac.nactiPredmety();
+            nacitac.nactiLokace();
+            for (Lokace l : nacitac.getLokace()) {
+                if (l.getCislo() == 1) {
+                    lokace = l;
+                    break;
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
     public String zpracuj(String radek) {
         try {
             String[] prikaz = radek.split(" ");
 
             if (prikaz[0].equals("inventar")) {
-                return inventar.obsahuje();
+                return inventar.inventar();
             }
             else if (prikaz[0].equals("poloz")) {
-                return inventar.poloz(prikaz[1]);
+                return inventar.poloz(prikaz[1], lokace);
             }
             else if (prikaz[0].equals("vezmi")) {
-                inventar.vezmi(prikaz[1]);
-                return "Vzal jsi: " + prikaz[1];
+                return inventar.vezmi(prikaz[1], lokace);
             }
             return "Neznamy prikaz.";
         } catch (Exception e) {

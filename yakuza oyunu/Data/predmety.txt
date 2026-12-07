@@ -1,0 +1,19 @@
+# klicoveSlovo;nazev;popis;lzeVzít;použitíNa;zmiziPoPoužití;textPoProzkoumání
+
+koule;Rýžová koule;Obyčejná rýžová koule.;true;sato;true;Rýžová koule pro hladového mnicha.
+
+klic;Bronzový klíč;Starý bronzový klíč.;true;dvere;true;Klíč odemyká dveře do Opatovy komnaty.
+
+pochoden;Pochodeň;Stará pochodeň.;true;krypta;false;Pochodeň osvětluje temná místa.
+
+kniha;Chrámová kniha;Napůl shořelá chrámová kniha.;true;nic;false;Chrám byl založen v roce 1868.
+
+denik;Opatův deník;Starý deník opata.;true;nic;false;Heslo ke dveřím do Svatyně je rok, kdy byl chrám založen.
+
+pecet;Pečeť svatého plamene;Posvátná pečeť.;true;oltar;false;Pečeť znovu zažehne svatý plamen.
+
+oltar;Ohořelý oltář;Uprostřed nádvoří stojí ohořelý oltář.;false;nic;false;Oltář čeká na Pečeť svatého plamene.
+
+skrinka;Skříňka;Stará zavřená skříňka.;false;nic;false;Ve skříňce může být něco ukryto.
+
+dvere;Kamenné dveře;Těžké kamenné dveře.;false;nic;false;Dveře blokují cestu do další místnosti.

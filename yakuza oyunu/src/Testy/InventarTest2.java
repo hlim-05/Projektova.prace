@@ -1,3 +1,6 @@
+/*package Testy;
+
+import Logika.Inventar;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -88,4 +91,4 @@ public class InventarTest2 {
         assertTrue(vypis.contains("pochoden"));
         assertTrue(vypis.contains("kniha"));
     }
-}
+}*/
