@@ -22,7 +22,7 @@ public class Hra {
 
     public String zpracuj(String radek) {
         try {
-            String[] prikaz = radek.split(" ");
+            String[] prikaz = radek.split(" ",2);
 
             if (prikaz[0].equals("inventar")) {
                 return inventar.inventar();
@@ -35,6 +35,10 @@ public class Hra {
             }
             else if (prikaz[0].equals("prozkoumej")) {
                 return inventar.prozkoumej(prikaz[1], lokace);
+            }
+            else if (prikaz[0].equals("pouzij")) {
+                String[] objekty = prikaz[1].split(" ");
+                return inventar.pouzij(objekty[0], objekty[1], lokace);
             }
             return "Neznamy prikaz.";
         } catch (Exception e) {

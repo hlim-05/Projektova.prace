@@ -33,4 +33,8 @@ public class Predmet {
     public String getTextPoProzkoumani() {
         return textPoProzkoumani;
     }
+
+    public String getPouzitiNa(){
+        return pouzitiNa;
+    }
 }

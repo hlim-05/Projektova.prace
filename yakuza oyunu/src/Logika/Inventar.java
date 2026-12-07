@@ -59,4 +59,30 @@ public class Inventar {
             }
         return "Nic takového tu není.";
     }
+
+    public String pouzij(String vec1, String vec2, Lokace lokace){
+        Predmet cinitel = null;
+        Predmet cil = null;
+        for (Predmet predmet : inventar){
+            if (predmet.getKlicoveSlovo().equals(vec1)){
+                cinitel = predmet;
+            }
+            else {
+                return "Tento předmět nemáš.";
+            }
+        }
+        for (Predmet predmet : lokace.getPredmety())
+            if (predmet.getKlicoveSlovo().equals(vec2)){
+                cil = predmet;
+            }
+            else{
+                return "Nic takového tu není.";
+            }
+        if(cinitel.getPouzitiNa().equals(cil.getKlicoveSlovo())){
+            return "Použil jsi " + cinitel.getNazev() + " na " + cil.getNazev() + ".";
+        }
+        else{
+            return "Toto na sebe nelze použít.";
+        }
+    }
 }
