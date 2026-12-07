@@ -4,16 +4,14 @@ public class Predmet {
 
     private final String klicoveSlovo;
     private final String nazev;
-    private final String popis;
     private final boolean lzeVzit;
     private final String pouzitiNa;
     private final boolean zmiziPoPouziti;
     private final String textPoProzkoumani;
 
-    public Predmet(String klicoveSlovo, String nazev, String popis, boolean lzeVzit, String pouzitiNa, boolean zmiziPoPouziti, String textPoProzkoumani) {
+    public Predmet(String klicoveSlovo, String nazev, boolean lzeVzit, String pouzitiNa, boolean zmiziPoPouziti, String textPoProzkoumani) {
         this.klicoveSlovo = klicoveSlovo;
         this.nazev = nazev;
-        this.popis = popis;
         this.lzeVzit = lzeVzit;
         this.pouzitiNa = pouzitiNa;
         this.zmiziPoPouziti = zmiziPoPouziti;
@@ -30,5 +28,9 @@ public class Predmet {
 
     public boolean lzeVzit() {
         return lzeVzit;
+    }
+
+    public String getTextPoProzkoumani() {
+        return textPoProzkoumani;
     }
 }

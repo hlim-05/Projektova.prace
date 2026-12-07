@@ -33,6 +33,9 @@ public class Hra {
             else if (prikaz[0].equals("vezmi")) {
                 return inventar.vezmi(prikaz[1], lokace);
             }
+            else if (prikaz[0].equals("prozkoumej")) {
+                return inventar.prozkoumej(prikaz[1], lokace);
+            }
             return "Neznamy prikaz.";
         } catch (Exception e) {
             return "Neznamy prikaz.";

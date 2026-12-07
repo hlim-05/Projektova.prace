@@ -22,11 +22,10 @@ public class NacitaniDat {
             Predmet predmet = new Predmet(
                     udaje[0],
                     udaje[1],
-                    udaje[2],
-                    Boolean.parseBoolean(udaje[3]),
-                    udaje[4],
-                    Boolean.parseBoolean(udaje[5]),
-                    udaje[6]
+                    Boolean.parseBoolean(udaje[2]),
+                    udaje[3],
+                    Boolean.parseBoolean(udaje[4]),
+                    udaje[5]
             );
             predmety.put(predmet.getKlicoveSlovo(), predmet);
         }
