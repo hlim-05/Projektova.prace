@@ -1,0 +1,3 @@
+# id;nazev;pozadovanyPredmet;odmena
+
+sato_ukol;Přines Satovi rýžovou kouli;koule;klic

@@ -7,6 +7,7 @@ public class Lokace {
     private final String nazev;
     private final String popis;
     private ArrayList<Predmet> predmety;
+    private final ArrayList<Postava> postavy = new ArrayList<>();
 
     public Lokace(int cislo, String nazev, String popis) {
         this.cislo = cislo;
@@ -37,5 +38,22 @@ public class Lokace {
 
     public String getPopis() {
         return popis;
+    }
+    public void pridejPostavu(Postava postava) {
+        postavy.add(postava);
+    }
+
+    public ArrayList<Postava> getPostavy() {
+        return postavy;
+    }
+
+    public Postava najdiPostavu(String klicoveSlovo) {
+        for (Postava postava : postavy) {
+            if (postava.getKlicoveSlovo().equals(klicoveSlovo)) {
+                return postava;
+            }
+        }
+
+        return null;
     }
 }

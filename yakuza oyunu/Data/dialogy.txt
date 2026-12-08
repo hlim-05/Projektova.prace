@@ -1,0 +1,13 @@
+# postava;stavUkolu;volba;text;odpoved;akce
+
+sato;NEZAHAJEN;0;Viděl jsem požár, synu. Jsem hladový.;none;none
+sato;NEZAHAJEN;1;Co se stalo při požáru?;Oheň pohltil chrám za jedinou noc. Viděl jsem tě vstát z popela.;none
+sato;NEZAHAJEN;2;Máš nějaký klíč?;Přines mi rýžovou kouli a klíč je tvůj.;zahaj
+sato;NEZAHAJEN;3;Na shledanou.;Opatruj se.;konec
+
+sato;ZAHAJEN;0;Stále čekám na rýžovou kouli.;none;none
+sato;ZAHAJEN;1;Kde najdu jídlo?;V Jídelně by se mělo najít něco k jídlu.;none
+sato;ZAHAJEN;2;Na shledanou.;Opatruj se.;konec
+
+sato;SPLNEN;0;Děkuji ti za pomoc, synu.;none;none
+sato;SPLNEN;1;Na shledanou.;Ať tě provází svatý plamen.;konec
