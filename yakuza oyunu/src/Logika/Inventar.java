@@ -4,14 +4,16 @@ import java.util.ArrayList;
 
 public class Inventar {
     ArrayList<Predmet> inventar = new ArrayList<>();
+    private Promenne promenne;
 
-    public Inventar(){
+    public Inventar(Promenne promenne){
+        this.promenne = promenne;
     }
 
     public String vezmi(String vec, Lokace lokace){
         for (Predmet predmet : lokace.getPredmety()){
-            if (predmet.getKlicoveSlovo().equals(vec)){
-                if (!predmet.lzeVzit()) {
+            if (odpovida(predmet, vec)){
+                if (!predmet.getLzeVzit()) {
                     return "To nelze vzít.";
                 }
                 lokace.odeberPredmet(predmet);
@@ -24,7 +26,7 @@ public class Inventar {
 
     public String poloz(String vec, Lokace lokace){
         for (Predmet predmet : inventar){
-            if (predmet.getKlicoveSlovo().equals(vec)){
+            if (odpovida(predmet, vec)){
                 inventar.remove(predmet);
                 lokace.pridejPredmet(predmet);
                 return "Položil jsi " + predmet.getNazev() + " na zem.";
@@ -49,12 +51,20 @@ public class Inventar {
 
     public String prozkoumej(String vec, Lokace lokace){
         for (Predmet predmet : inventar){
-            if (predmet.getKlicoveSlovo().equals(vec)){
+            if (odpovida(predmet, vec)){
                 return predmet.getTextPoProzkoumani();
             }
         }
         for (Predmet predmet : lokace.getPredmety())
-            if (predmet.getKlicoveSlovo().equals(vec)){
+            if (odpovida(predmet, vec)){
+                if (odpovida(predmet, "skrinka")) {
+                    if (!promenne.getSkrinkaProzkoumana()) {
+                        promenne.setSkrinkaProzkoumana(true);
+                        Predmet skryty = lokace.getSkrytePredmety().remove(0);
+                        lokace.pridejPredmet(skryty);
+                        return "Otevřel jsi skříňku. Uvnitř jsi našel " + skryty.getNazev() + ".";
+                    }
+                }
                 return predmet.getTextPoProzkoumani();
             }
         return "Nic takového tu není.";
@@ -64,25 +74,47 @@ public class Inventar {
         Predmet cinitel = null;
         Predmet cil = null;
         for (Predmet predmet : inventar){
-            if (predmet.getKlicoveSlovo().equals(vec1)){
+            if (odpovida(predmet, vec1)){
                 cinitel = predmet;
-            }
-            else {
-                return "Tento předmět nemáš.";
+                break;
             }
         }
+        if (cinitel == null) {
+            return "Tento předmět nemáš.";
+        }
+
+        if (odpovida(cinitel, "pochoden")) {
+            if (promenne.getPochodenZapalena()) {
+                return "Pochodeň už hoří.";
+            }
+            promenne.setPochodenZapalena(true);
+            return "Zapálil jsi pochodeň.";
+        }
+
         for (Predmet predmet : lokace.getPredmety())
-            if (predmet.getKlicoveSlovo().equals(vec2)){
+            if (odpovida(predmet, vec2)){
                 cil = predmet;
+                break;
             }
-            else{
-                return "Nic takového tu není.";
-            }
-        if(cinitel.getPouzitiNa().equals(cil.getKlicoveSlovo())){
-            return "Použil jsi " + cinitel.getNazev() + " na " + cil.getNazev() + ".";
+        if(cil == null){
+            return "Nic takového tu není.";
         }
+
+        if(odpovida(cil,"oltar") && odpovida(cinitel,"pecet")){
+            promenne.setOltarZapalen(true);
+            return "Zažehl jsi plamen na oltáři.";
+        }
+
         else{
             return "Toto na sebe nelze použít.";
         }
+    }
+    private boolean odpovida(Predmet predmet, String vec) {
+        for (String slovo : predmet.getKlicoveSlovo()) {
+            if (slovo.equals(vec)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

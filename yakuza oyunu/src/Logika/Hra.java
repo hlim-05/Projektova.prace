@@ -1,8 +1,10 @@
 package Logika;
 
 public class Hra {
-    Inventar inventar = new Inventar();
+    Promenne promenne = new Promenne();
+    Inventar inventar = new Inventar(promenne);
     Lokace lokace;
+
     public Hra(){
         System.out.println(System.getProperty("user.dir"));
         NacitaniDat nacitac = new NacitaniDat();
@@ -16,7 +18,7 @@ public class Hra {
                 }
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            System.out.println("Chyba při načítání souborů.");
         }
     }
 
@@ -37,7 +39,10 @@ public class Hra {
                 return inventar.prozkoumej(prikaz[1], lokace);
             }
             else if (prikaz[0].equals("pouzij")) {
-                String[] objekty = prikaz[1].split(" ");
+                String[] objekty = prikaz[1].split(" ", 2);
+                if (objekty.length == 1) {
+                    return inventar.pouzij(objekty[0], null, lokace);
+                }
                 return inventar.pouzij(objekty[0], objekty[1], lokace);
             }
             return "Neznamy prikaz.";

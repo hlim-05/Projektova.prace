@@ -19,15 +19,23 @@ public class NacitaniDat {
             }
             String[] udaje = radek.split(";");
 
+            String[] slova = udaje[0].split(",");
+            ArrayList<String> klicoveSlovo = new ArrayList<>();
+            for (String slovo : slova) {
+                klicoveSlovo.add(slovo);
+            }
+
             Predmet predmet = new Predmet(
-                    udaje[0],
+                    klicoveSlovo,
                     udaje[1],
                     Boolean.parseBoolean(udaje[2]),
                     udaje[3],
                     Boolean.parseBoolean(udaje[4]),
                     udaje[5]
             );
-            predmety.put(predmet.getKlicoveSlovo(), predmet);
+            for (String slovo : predmet.getKlicoveSlovo()) {
+                predmety.put(slovo.toLowerCase(), predmet);
+            }
         }
     }
 
@@ -55,16 +63,21 @@ public class NacitaniDat {
                     }
                 }
             }
+            if (!udaje[6].equals("none")) {
+                String[] skrytePredmety = udaje[6].split(",");
+                for (String klic : skrytePredmety) {
+                    Predmet predmet = predmety.get(klic);
+                    if (predmet != null) {
+                        novaLokace.pridejSkrytePredmety(predmet);
+                    }
+                }
+            }
             lokace.add(novaLokace);
         }
     }
 
     public ArrayList<Lokace> getLokace() {
         return lokace;
-    }
-
-    public HashMap<String, Predmet> getPredmety() {
-        return predmety;
     }
 }
 

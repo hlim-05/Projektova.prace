@@ -1,15 +1,17 @@
 package Logika;
 
+import java.util.ArrayList;
+
 public class Predmet {
 
-    private final String klicoveSlovo;
+    private final ArrayList<String> klicoveSlovo;
     private final String nazev;
     private final boolean lzeVzit;
     private final String pouzitiNa;
     private final boolean zmiziPoPouziti;
     private final String textPoProzkoumani;
 
-    public Predmet(String klicoveSlovo, String nazev, boolean lzeVzit, String pouzitiNa, boolean zmiziPoPouziti, String textPoProzkoumani) {
+    public Predmet(ArrayList<String> klicoveSlovo, String nazev, boolean lzeVzit, String pouzitiNa, boolean zmiziPoPouziti, String textPoProzkoumani) {
         this.klicoveSlovo = klicoveSlovo;
         this.nazev = nazev;
         this.lzeVzit = lzeVzit;
@@ -18,7 +20,7 @@ public class Predmet {
         this.textPoProzkoumani = textPoProzkoumani;
     }
 
-    public String getKlicoveSlovo() {
+    public ArrayList<String> getKlicoveSlovo() {
         return klicoveSlovo;
     }
 
@@ -26,8 +28,12 @@ public class Predmet {
         return nazev;
     }
 
-    public boolean lzeVzit() {
+    public boolean getLzeVzit() {
         return lzeVzit;
+    }
+
+    public boolean getZmiziPoPouziti() {
+        return zmiziPoPouziti;
     }
 
     public String getTextPoProzkoumani() {

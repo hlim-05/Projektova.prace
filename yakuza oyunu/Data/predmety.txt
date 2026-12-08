@@ -1,19 +1,19 @@
-# klicoveSlovo;nazev;lzeVzít;použitíNa;zmiziPoPoužití;textPoProzkoumání
+# klicovaSlova;nazev;lzeVzít;použitíNa;zmiziPoPoužití;textPoProzkoumání
 
-koule;Rýžová koule;true;sato;true;Rýžová koule pro hladového mnicha.
+koule,rýžová koule,ryzova koule;rýžová koule;true;sato;true;Rýžová koule pro hladového mnicha.
 
-klic;Bronzový klíč;true;dvere;true;Starý bronzový klíč. Nejspíše odemyká dveře do Opatovy komnaty.
+klíč,klic,bronzový klíč,bronzovy klic;bronzový klíč;true;dvere;true;Starý bronzový klíč. Nejspíše odemyká dveře do Opatovy komnaty.
 
-pochoden;Pochodeň;true;krypta;false;Stará pochodeň, slouží k osvětlení temných míst.
+pochodeň,pochoden;pochodeň;true;nic;false;Stará pochodeň, slouží k osvětlení temných míst.
 
-kniha;Chrámová kniha;true;nic;false;Chrámová kniha. Dle ní byl chrám založen v roce 1868.
+kniha,chrámová kniha,chramova kniha;chrámová kniha;true;nic;false;Chrámová kniha. Dle ní byl chrám založen v roce 1868.
 
-denik;Opatův deník;true;nic;false;Je v něm zapsáno, že heslo ke dveřím do Svatyně je rok, kdy byl chrám založen.
+deník,denik,opatův deník,opatův denik;opatův deník;true;nic;false;Je v něm zapsáno, že heslo ke dveřím do Svatyně je rok, kdy byl chrám založen.
 
-pecet;Pečeť svatého plamene;true;oltar;false;Pečeť znovu zažehne svatý plamen.
+pečeť,pecet,pečeť svatého plamene,pecet svateho plamene;pečeť svatého plamene;true;oltar;false;Pečeť znovu zažehne svatý plamen.
 
-oltar;Oltář;false;nic;false;Oltář pro zažehnutí potřebuje Pečeť svatého plamene.
+oltář,oltar;oltář;false;nic;false;Oltář pro zažehnutí potřebuje Pečeť svatého plamene.
 
-skrinka;Skříňka;false;nic;false;Stará zavřená skříňka. Jediné co se v ní zajímavého nachází je pochodeň.
+skříňka,skrinka;skříňka;false;nic;false;Stará skříňka plná náčiní co by se jinak očekávalo.
 
-dvere;Kamenné dveře;false;nic;false;Dveře blokují cestu do další místnosti.
+dveře,dvere,kamenné dveře,kamenne dvere;kamenné dveře;false;nic;false;Dveře blokují cestu do další místnosti.
