@@ -22,14 +22,16 @@ public class NacitaniDat {
             String[] udaje = radek.split(";");
 
             Predmet predmet = new Predmet(
-                    udaje[0],
+                    List.of(udaje[0].split(",")),
                     udaje[1],
                     Boolean.parseBoolean(udaje[2]),
                     udaje[3],
                     Boolean.parseBoolean(udaje[4]),
                     udaje[5]
             );
-            predmety.put(predmet.getKlicoveSlovo(), predmet);
+            for (String slovo : predmet.getKlicovaSlova()) {
+                predmety.put(Predmet.normalizujNazev(slovo), predmet);
+            }
         }
     }
 
@@ -63,7 +65,7 @@ public class NacitaniDat {
             if (!udaje[4].equals("none")) {
                 String[] seznamPredmetu = udaje[4].split(",");
                 for (String klic : seznamPredmetu) {
-                    Predmet predmet = predmety.get(klic);
+                    Predmet predmet = predmety.get(Predmet.normalizujNazev(klic));
                     if (predmet != null) {
                         novaLokace.pridejPredmet(predmet);
                     }
@@ -77,6 +79,14 @@ public class NacitaniDat {
 
                     if (postava != null) {
                         novaLokace.pridejPostavu(postava);
+                    }
+                }
+            }
+            if (udaje.length > 6 && !udaje[6].equals("none")) {
+                for (String klic : udaje[6].split(",")) {
+                    Predmet predmet = predmety.get(Predmet.normalizujNazev(klic));
+                    if (predmet != null) {
+                        novaLokace.pridejSkrytePredmety(predmet);
                     }
                 }
             }
@@ -102,7 +112,7 @@ public class NacitaniDat {
 
             String[] udaje = radek.split(";");
 
-            Predmet odmena = predmety.get(udaje[3]);
+            Predmet odmena = predmety.get(Predmet.normalizujNazev(udaje[3]));
 
             if (odmena == null) {
                 throw new IOException("Neznámá odměna: " + udaje[3]);
@@ -186,4 +196,3 @@ public class NacitaniDat {
         return ukoly;
     }
 }
-

@@ -39,7 +39,7 @@ public class Jdi {
                 return presun(vychod.getCiloveCislo(), aktualniLokace, vsechnyLokace);
 
             case "tma":
-                if (inventar.maPredmet(vychod.getPodminka())) {
+                if (inventar.maSvetlo(vychod.getPodminka())) {
                     return presun(vychod.getCiloveCislo(), aktualniLokace, vsechnyLokace);
                 }
                 return new VysledekPohybu(aktualniLokace, "Je tam tma, schody nevidíš.");

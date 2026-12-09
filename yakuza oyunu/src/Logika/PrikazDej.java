@@ -23,7 +23,7 @@ public class PrikazDej {
             return "Tento předmět nemáš.";
         }
 
-        if (!ukol.getPozadovanyPredmet().equals(vec)) {
+        if (!predmet.odpovidaNazvu(ukol.getPozadovanyPredmet())) {
             return "Tento předmět postava nepotřebuje.";
         }
 

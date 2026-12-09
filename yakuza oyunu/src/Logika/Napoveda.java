@@ -11,7 +11,7 @@ public class Napoveda {
         sb.append("- poloz <predmet> : polozi predmet z inventare do lokace\n");
         sb.append("- inventar : vypise predmety v inventari\n");
         sb.append("- prozkoumej <predmet> : vypise podrobny popis predmetu\n");
-        sb.append("- pouzij <predmet> <objekt> : pouzije predmet na objekt v lokaci\n");
+        sb.append("- pouzij <predmet> [na <objekt>] : pouzije predmet, napr. pouzij pochoden nebo pouzij pecet oltar\n");
         sb.append("- napoveda : vypise tento seznam prikazu");
 
         if (aktualniLokace != null) {

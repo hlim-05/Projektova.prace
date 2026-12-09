@@ -6,7 +6,9 @@ public class Lokace {
     private final int cislo;
     private final String nazev;
     private final String popis;
-    private ArrayList<Predmet> predmety;
+    private final ArrayList<Predmet> predmety;
+    private final ArrayList<Predmet> skrytePredmety = new ArrayList<>();
+    private final ArrayList<Vychod> vychody = new ArrayList<>();
     private final ArrayList<Postava> postavy = new ArrayList<>();
 
     public Lokace(int cislo, String nazev, String popis) {
@@ -18,6 +20,14 @@ public class Lokace {
 
     public void pridejPredmet(Predmet predmet) {
         predmety.add(predmet);
+    }
+
+    public void pridejSkrytePredmety(Predmet predmet) {
+        skrytePredmety.add(predmet);
+    }
+
+    public ArrayList<Predmet> getSkrytePredmety() {
+        return skrytePredmety;
     }
 
     public ArrayList<Predmet> getPredmety() {
@@ -53,8 +63,8 @@ public class Lokace {
                 return postava;
             }
         }
-
-    private final ArrayList<Vychod> vychody = new ArrayList<>();
+        return null;
+    }
 
     public void pridejVychod(Vychod vychod) {
         vychody.add(vychod);

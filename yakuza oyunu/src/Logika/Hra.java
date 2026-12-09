@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Hra {
-    Inventar inventar = new Inventar();
+    Inventar inventar = new Inventar(new Promenne());
     private List<Lokace> vsechnyLokace = new ArrayList<>();
     private final Jdi jdi = new Jdi();
     private final RozhledniSe rozhledniSe = new RozhledniSe();
@@ -66,8 +66,7 @@ public class Hra {
             } else if (prikaz[0].equals("prozkoumej")) {
                 return inventar.prozkoumej(prikaz[1], lokace);
             } else if (prikaz[0].equals("pouzij")) {
-                String[] objekty = prikaz[1].split(" ");
-                return inventar.pouzij(objekty[0], objekty[1], lokace);
+                return inventar.pouzij(prikaz[1], lokace);
             } else if (prikaz[0].equals("mluv")) {
                 if (prikaz.length < 2) {
                     return "S kým chceš mluvit?";
@@ -79,15 +78,16 @@ public class Hra {
                     return "Co a komu chceš dát?";
                 }
 
-                String[] argumenty = prikaz[1].trim().split("\\s+");
+                String argumenty = prikaz[1];
+                int mezera = argumenty.lastIndexOf(' ');
 
-                if (argumenty.length != 2) {
+                if (mezera < 0) {
                     return "Použij příkaz: dej predmet postava";
                 }
 
                 return prikazDej.proved(
-                        argumenty[0],
-                        argumenty[1],
+                        argumenty.substring(0, mezera),
+                        argumenty.substring(mezera + 1),
                         inventar,
                         lokace
                 );
@@ -112,6 +112,7 @@ public class Hra {
             return "";
         }
         return Normalizer.normalize(text.trim().toLowerCase(), Normalizer.Form.NFD)
-                .replaceAll("\\p{M}", "");
+                .replaceAll("\\p{M}", "")
+                .replaceAll("\\s+", " ");
     }
 }
