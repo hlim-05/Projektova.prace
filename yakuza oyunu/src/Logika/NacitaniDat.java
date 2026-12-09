@@ -46,6 +46,18 @@ public class NacitaniDat {
                     udaje[2]
             );
 
+            if (!udaje[3].equals("none")) {
+                String[] vychodyPole = udaje[3].split("\\|");
+                for (String cast : vychodyPole) {
+                    String[] data = cast.split(":");
+                    String smer = data[0].trim().toLowerCase();
+                    int cil = Integer.parseInt(data[1].trim());
+                    String stav = data[2].trim().toLowerCase();
+                    String podminka = data[3].trim();
+                    novaLokace.pridejVychod(new Vychod(smer, cil, stav, podminka));
+                }
+            }
+
             if (!udaje[4].equals("none")) {
                 String[] seznamPredmetu = udaje[4].split(",");
                 for (String klic : seznamPredmetu) {

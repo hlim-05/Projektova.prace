@@ -85,4 +85,12 @@ public class Inventar {
             return "Toto na sebe nelze použít.";
         }
     }
+    public boolean maPredmet(String klicoveSlovo) {
+        for (Predmet p : inventar) {
+            if (p.getKlicoveSlovo().equals(klicoveSlovo)) {
+                return true;
+            }
+        }
+        return false;
+    }
 }
