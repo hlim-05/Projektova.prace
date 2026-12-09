@@ -1,48 +1,63 @@
 package Logika;
 
-public class Hra {
-    Inventar inventar = new Inventar();
-    Lokace lokace;
-    public Hra(){
-        System.out.println(System.getProperty("user.dir"));
-        NacitaniDat nacitac = new NacitaniDat();
-        try {
-            nacitac.nactiPredmety();
-            nacitac.nactiLokace();
-            for (Lokace l : nacitac.getLokace()) {
-                if (l.getCislo() == 1) {
-                    lokace = l;
-                    break;
-                }
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+import java.text.Normalizer;
+
+public class Hra implements IHra {
+
+    private final HerniPlan herniPlan;
+    private final SeznamPrikazu platnePrikazy;
+    private boolean konec = false;
+
+    public Hra() {
+        herniPlan = new HerniPlan();
+        platnePrikazy = new SeznamPrikazu();
+        platnePrikazy.vlozPrikaz(new PrikazKonec(this));
+        platnePrikazy.vlozPrikaz(new PrikazJdi(herniPlan));
+        platnePrikazy.vlozPrikaz(new PrikazVezmi(herniPlan));
+        // sem kolegové přidají další příkazy
     }
 
-    public String zpracuj(String radek) {
-        try {
-            String[] prikaz = radek.split(" ",2);
-
-            if (prikaz[0].equals("inventar")) {
-                return inventar.inventar();
-            }
-            else if (prikaz[0].equals("poloz")) {
-                return inventar.poloz(prikaz[1], lokace);
-            }
-            else if (prikaz[0].equals("vezmi")) {
-                return inventar.vezmi(prikaz[1], lokace);
-            }
-            else if (prikaz[0].equals("prozkoumej")) {
-                return inventar.prozkoumej(prikaz[1], lokace);
-            }
-            else if (prikaz[0].equals("pouzij")) {
-                String[] objekty = prikaz[1].split(" ");
-                return inventar.pouzij(objekty[0], objekty[1], lokace);
-            }
-            return "Neznamy prikaz.";
-        } catch (Exception e) {
-            return "Neznamy prikaz.";
-        }
+    @Override
+    public String vratUvitani() {
+        return herniPlan.getAktualniLokace().dlouhyPopis();
     }
+
+    @Override
+    public String vratEpilog() {
+        if (herniPlan.isVyhra()) return "Plamen se znovu rozhořel. VYHRÁL JSI!";
+        if (herniPlan.isProhra()) return "Dveře se navždy zapečetily. Prohrál jsi.";
+        return "Hra byla ukončena.";
+    }
+
+    @Override
+    public boolean konecHry() {
+        return konec || herniPlan.isVyhra() || herniPlan.isProhra();
+    }
+
+    void setKonec(boolean konec) { this.konec = konec; }
+
+    @Override
+    public String zpracujPrikaz(String radek) {
+        String[] slova = normalizuj(radek).split("\\s+");
+        String nazevPrikazu = slova[0];
+        if (nazevPrikazu.isEmpty()) {
+            return "Napiš nějaký příkaz.";
+        }
+        String[] parametry = new String[slova.length - 1];
+        System.arraycopy(slova, 1, parametry, 0, parametry.length);
+
+        if (!platnePrikazy.jePlatnyPrikaz(nazevPrikazu)) {
+            return "Tomu nerozumím. Seznam příkazů zobrazíš příkazem nápověda.";
+        }
+        return platnePrikazy.vratPrikaz(nazevPrikazu).provedPrikaz(parametry);
+    }
+
+    // Malá písmena a bez diakritiky: "Jdi VÝCHOD" -> "jdi vychod"
+    private String normalizuj(String radek) {
+        return Normalizer.normalize(radek, Normalizer.Form.NFD)
+                .replaceAll("\\p{M}", "").trim().toLowerCase();
+    }
+
+    @Override
+    public HerniPlan getHerniPlan() { return herniPlan; }
 }

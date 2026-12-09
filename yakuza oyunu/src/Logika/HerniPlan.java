@@ -1,46 +1,40 @@
 package Logika;
 
+import java.io.IOException;
+
 public class HerniPlan {
-    private Prostor aktualniProstor;
-    private Prostor nadvori;   // start, tady se také vyhrává
+    private Lokace aktualniLokace;
+    private final Inventar inventar = new Inventar();
+    private boolean vyhra = false;
+    private boolean prohra = false;
 
     public HerniPlan() {
-        zalozProstory();
+        NacitaniDat nacitac = new NacitaniDat();
+        try {
+            nacitac.nactiPredmety();
+            nacitac.nactiLokace();
+        } catch (IOException e) {
+            throw new IllegalStateException("Nepodařilo se načíst data hry: " + e.getMessage(), e);
+        }
+        for (Lokace l : nacitac.getLokace()) {
+            if (l.getCislo() == 1) {
+                aktualniLokace = l;
+                break;
+            }
+        }
+        if (aktualniLokace == null) {
+            throw new IllegalStateException("V datech chybí startovní lokace s číslem 1.");
+        }
     }
 
-    private void zalozProstory() {
-        nadvori = new Prostor("Popelové nádvoří", "Uprostřed stojí Ohořelý oltář.");
-        Prostor archiv  = new Prostor("Archiv", "Napůl shořelé regály.");
-        Prostor komnata = new Prostor("Opatova komnata", "Pokoj opata.");
-        Prostor jidelna = new Prostor("Jídelna", "Na stole něco leží.");
-        Prostor zahrada = new Prostor("Kamenná zahrada", "Tiché místo, kde přežil starý mnich.");
-        Prostor krypta  = new Prostor("Krypta", "Tmavé, vlhké pohřebiště.");
-        Prostor svatyne = new Prostor("Svatyně", "Malá posvátná místnost.");
+    public Lokace getAktualniLokace() { return aktualniLokace; }
+    public void setAktualniLokace(Lokace lokace) { this.aktualniLokace = lokace; }
 
-        // volné cesty (oběma směry)
-        spoj(nadvori, Smer.SEVER,  archiv,  Smer.JIH);
-        spoj(nadvori, Smer.ZAPAD,  zahrada, Smer.VYCHOD);
-        spoj(nadvori, Smer.VYCHOD, jidelna, Smer.ZAPAD);
+    public Inventar getInventar() { return inventar; }
 
-        // blokované cesty: tam blokovaně, zpět volně
-        archiv.setVychod(Smer.VYCHOD, new Vychod(komnata, StavVychodu.ZAMCENY, "bronzovy klic"));
-        komnata.setVychod(Smer.ZAPAD, new Vychod(archiv, StavVychodu.VOLNY, null));
+    public boolean isVyhra() { return vyhra; }
+    public void setVyhra(boolean vyhra) { this.vyhra = vyhra; }
 
-        jidelna.setVychod(Smer.DOLU, new Vychod(krypta, StavVychodu.TMA, "pochoden"));
-        krypta.setVychod(Smer.NAHORU, new Vychod(jidelna, StavVychodu.VOLNY, null));
-
-        krypta.setVychod(Smer.VYCHOD, new Vychod(svatyne, StavVychodu.HESLO, "1868"));
-        svatyne.setVychod(Smer.ZAPAD, new Vychod(krypta, StavVychodu.VOLNY, null));
-
-        aktualniProstor = nadvori;
-    }
-
-    private void spoj(Prostor a, Smer zA, Prostor b, Smer zB) {
-        a.setVychod(zA, new Vychod(b, StavVychodu.VOLNY, null));
-        b.setVychod(zB, new Vychod(a, StavVychodu.VOLNY, null));
-    }
-
-    public Prostor getAktualniProstor() { return aktualniProstor; }
-    public void setAktualniProstor(Prostor p) { aktualniProstor = p; }
-    public Prostor getNadvori() { return nadvori; }
+    public boolean isProhra() { return prohra; }
+    public void setProhra(boolean prohra) { this.prohra = prohra; }
 }

@@ -1,4 +1,36 @@
 package Logika;
 
-public class PrikazJdi {
+public class PrikazJdi implements IPrikaz {
+    private final HerniPlan herniPlan;
+
+    public PrikazJdi(HerniPlan herniPlan) { this.herniPlan = herniPlan; }
+
+    @Override
+    public String provedPrikaz(String... parametry) {
+        if (parametry.length == 0) {
+            return "Kam chceš jít?";
+        }
+        Smer smer = Smer.zTextu(parametry[0]);
+        Vychod vychod = (smer == null) ? null : herniPlan.getAktualniLokace().getVychod(smer);
+        if (vychod == null) {
+            return "Tímto směrem jít nemůžeš.";
+        }
+
+        StavVychodu stav = vychod.getStav();
+        if (stav == StavVychodu.ZAMCENY) {
+            return "Dveře jsou zamčené.";
+        }
+        if (stav == StavVychodu.HESLO) {
+            return "Dveře jsou zavřené. Odemkne je jen správné heslo.";
+        }
+        if (stav == StavVychodu.TMA && !herniPlan.getInventar().obsahuje(vychod.getPodminka())) {
+            return "Je tam tma, schody nevidíš.";
+        }
+
+        herniPlan.setAktualniLokace(vychod.getCil());
+        return vychod.getCil().dlouhyPopis();
+    }
+
+    @Override
+    public String getNazev() { return "jdi"; }
 }

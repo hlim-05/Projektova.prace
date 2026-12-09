@@ -85,4 +85,15 @@ public class Inventar {
             return "Toto na sebe nelze použít.";
         }
     }
+
+
+    // Pro zjištění zda je pochodeň v inventáři
+    public boolean obsahuje(String klicoveSlovo) {
+        for (Predmet predmet : inventar) {
+            if (predmet.getKlicoveSlovo().equals(klicoveSlovo)) return true;
+        }
+        return false;
+    }
+
+
 }
