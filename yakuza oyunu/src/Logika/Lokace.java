@@ -12,6 +12,9 @@ public class Lokace {
     private ArrayList<Predmet> predmety;
     private final Map<Smer, Vychod> vychody = new EnumMap<>(Smer.class);
 
+    private final ArrayList<Predmet> skrytePredmety = new ArrayList<>();
+    private final ArrayList<Postava> postavy = new ArrayList<>();
+
     public Lokace(int cislo, String nazev, String popis) {
         this.cislo = cislo;
         this.nazev = nazev;
@@ -43,6 +46,35 @@ public class Lokace {
         return popis;
     }
 
+    public void pridejPostavu(Postava postava) {
+        postavy.add(postava);
+    }
+
+    public ArrayList<Postava> getPostavy() {
+        return postavy;
+    }
+
+    public Postava najdiPostavu(String klicoveSlovo) {
+        for (Postava postava : postavy) {
+            if (postava.getKlicoveSlovo().equals(klicoveSlovo)) {
+                return postava;
+            }
+        }
+        return null;
+    }
+
+    public void pridejSkrytePredmety(Predmet predmet) {
+        skrytePredmety.add(predmet);
+    }
+
+    public ArrayList<Predmet> getSkrytePredmety() {
+        return skrytePredmety;
+    }
+
+    public java.util.Set<Smer> getSmery() {
+        return java.util.Collections.unmodifiableSet(vychody.keySet());
+    }
+
     public void setVychod(Smer smer, Vychod vychod) {
         vychody.put(smer, vychod);
     }
@@ -55,6 +87,13 @@ public class Lokace {
         String smery = vychody.keySet().stream()
                 .map(Smer::getText)
                 .collect(Collectors.joining(", "));
-        return nazev.toUpperCase() + "\n" + popis + "\nVýchody: " + smery;
+        String viditelnePredmety = predmety.stream()
+                .map(Predmet::getNazev).collect(Collectors.joining(", "));
+        String pritomnePostavy = postavy.stream()
+                .map(Postava::getNazev).collect(Collectors.joining(", "));
+        return nazev + "\n" + popis
+                + "\nPředměty: " + viditelnePredmety
+                + "\nPostavy: " + pritomnePostavy
+                + "\nVýchody: " + smery;
     }
 }

@@ -11,6 +11,9 @@ public class NacitaniDat {
     private HashMap<String, Predmet> predmety = new HashMap<>();
     private ArrayList<Lokace> lokace = new ArrayList<>();
 
+    private HashMap<String, Ukol> ukoly = new HashMap<>();
+    private HashMap<String, Postava> postavy = new HashMap<>();
+
     public void nactiPredmety() throws IOException {
         List<String> radky = Files.readAllLines(Path.of("yakuza oyunu/Data/predmety.txt"));
         for (String radek : radky) {
@@ -20,14 +23,16 @@ public class NacitaniDat {
             String[] udaje = radek.split(";");
 
             Predmet predmet = new Predmet(
-                    udaje[0],
+                    List.of(udaje[0].split(",")),
                     udaje[1],
                     Boolean.parseBoolean(udaje[2]),
                     udaje[3],
                     Boolean.parseBoolean(udaje[4]),
                     udaje[5]
             );
-            predmety.put(predmet.getKlicoveSlovo(), predmet);
+            for (String slovo : predmet.getKlicovaSlova()) {
+                predmety.put(Predmet.normalizujNazev(slovo), predmet);
+            }
         }
     }
 
@@ -44,8 +49,27 @@ public class NacitaniDat {
 
             if (!udaje[4].equals("none")) {
                 for (String klic : udaje[4].split(",")) {
-                    Predmet predmet = predmety.get(klic);
+                    Predmet predmet = predmety.get(Predmet.normalizujNazev(klic));
                     if (predmet != null) novaLokace.pridejPredmet(predmet);
+                }
+            }
+            if (!udaje[5].equals("none")) {
+                String[] seznamPostav = udaje[5].split(",");
+
+                for (String klic : seznamPostav) {
+                    Postava postava = postavy.get(klic);
+
+                    if (postava != null) {
+                        novaLokace.pridejPostavu(postava);
+                    }
+                }
+            }
+            if (udaje.length > 6 && !udaje[6].equals("none")) {
+                for (String klic : udaje[6].split(",")) {
+                    Predmet predmet = predmety.get(Predmet.normalizujNazev(klic));
+                    if (predmet != null) {
+                        novaLokace.pridejSkrytePredmety(predmet);
+                    }
                 }
             }
             lokace.add(novaLokace);
@@ -79,5 +103,98 @@ public class NacitaniDat {
     public HashMap<String, Predmet> getPredmety() {
         return predmety;
     }
-}
+    public void nactiUkoly() throws IOException {
+        List<String> radky = Files.readAllLines(
+                Path.of("yakuza oyunu/Data/ukoly.txt"));
 
+        for (String radek : radky) {
+            if (radek.isBlank() || radek.startsWith("#")) {
+                continue;
+            }
+
+            String[] udaje = radek.split(";");
+
+            Predmet odmena = predmety.get(Predmet.normalizujNazev(udaje[3]));
+
+            if (odmena == null) {
+                throw new IOException("Neznámá odměna: " + udaje[3]);
+            }
+
+            Ukol ukol = new Ukol(
+                    udaje[1],
+                    udaje[2],
+                    odmena
+            );
+
+            ukoly.put(udaje[0], ukol);
+        }
+    }
+    public void nactiPostavy() throws IOException {
+        List<String> radky = Files.readAllLines(
+                Path.of("yakuza oyunu/Data/postavy.txt"));
+
+        for (String radek : radky) {
+            if (radek.isBlank() || radek.startsWith("#")) {
+                continue;
+            }
+
+            String[] udaje = radek.split(";");
+
+            Ukol ukol = ukoly.get(udaje[3]);
+
+            if (ukol == null) {
+                throw new IOException("Neznámý úkol: " + udaje[3]);
+            }
+
+            Postava postava = new Postava(
+                    udaje[0],
+                    udaje[1],
+                    udaje[2],
+                    ukol
+            );
+
+            postavy.put(postava.getKlicoveSlovo(), postava);
+        }
+    }
+    public void nactiDialogy() throws IOException {
+        List<String> radky = Files.readAllLines(
+                Path.of("yakuza oyunu/Data/dialogy.txt"));
+
+        for (String radek : radky) {
+            if (radek.isBlank() || radek.startsWith("#")) {
+                continue;
+            }
+
+            String[] udaje = radek.split(";");
+
+            Postava postava = postavy.get(udaje[0]);
+
+            if (postava == null) {
+                throw new IOException("Neznámá postava: " + udaje[0]);
+            }
+
+            StavUkolu stav = StavUkolu.valueOf(udaje[1]);
+            int volba = Integer.parseInt(udaje[2]);
+
+            if (volba == 0) {
+                Dialog dialog = new Dialog(udaje[3]);
+                postava.pridejDialog(stav, dialog);
+            } else {
+                Dialog dialog = postava.getDialog(stav);
+
+                if (dialog == null) {
+                    throw new IOException("Chybí úvod dialogu.");
+                }
+
+                dialog.pridejMoznost(
+                        udaje[3],
+                        udaje[4],
+                        udaje[5]
+                );
+            }
+        }
+    }
+    public HashMap<String, Ukol> getUkoly() {
+        return ukoly;
+    }
+}

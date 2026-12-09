@@ -12,7 +12,7 @@ public class PrikazPoloz implements IPrikaz {
         if (parametry.length == 0) {
             return "Co chceš položit?";
         }
-        return herniPlan.getInventar().poloz(parametry[0], herniPlan.getAktualniLokace());
+        return herniPlan.getInventar().poloz(String.join(" ", parametry), herniPlan.getAktualniLokace());
     }
 
     @Override

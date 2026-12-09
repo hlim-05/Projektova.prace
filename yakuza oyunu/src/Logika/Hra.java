@@ -6,6 +6,7 @@ public class Hra implements IHra {
 
     private final HerniPlan herniPlan;
     private final SeznamPrikazu platnePrikazy;
+    private final PrikazMluv dialog;
     private boolean konec = false;
 
     public Hra() {
@@ -18,7 +19,12 @@ public class Hra implements IHra {
         platnePrikazy.vlozPrikaz(new PrikazPoloz(herniPlan));
         platnePrikazy.vlozPrikaz(new PrikazProzkoumej(herniPlan));
         platnePrikazy.vlozPrikaz(new PrikazPouzij(herniPlan));
-        // sem přidat další příkazy
+        dialog = new PrikazMluv(herniPlan);
+        platnePrikazy.vlozPrikaz(dialog);
+        platnePrikazy.vlozPrikaz(new PrikazDej(herniPlan));
+        platnePrikazy.vlozPrikaz(new PrikazUkol(herniPlan));
+        platnePrikazy.vlozPrikaz(new Napoveda(herniPlan));
+        platnePrikazy.vlozPrikaz(new PrikazRozhledniSe(herniPlan));
     }
 
     @Override
@@ -42,7 +48,18 @@ public class Hra implements IHra {
 
     @Override
     public String zpracujPrikaz(String radek) {
-        String[] slova = normalizuj(radek).split("\\s+");
+        String vstup = normalizuj(radek);
+        if (dialog.getAktivniPostava() != null) {
+            if (vstup.matches("[0-9]+")) {
+                try {
+                    return dialog.zpracujVolbu(Integer.parseInt(vstup));
+                } catch (NumberFormatException e) {
+                    return "Neplatná volba.";
+                }
+            }
+            dialog.ukonciDialog();
+        }
+        String[] slova = vstup.split("\\s+");
         String nazevPrikazu = slova[0];
         if (nazevPrikazu.isEmpty()) {
             return "Napiš nějaký příkaz.";
@@ -58,6 +75,7 @@ public class Hra implements IHra {
 
     // Malá písmena a bez diakritiky: "Jdi VÝCHOD" -> "jdi vychod"
     private String normalizuj(String radek) {
+        if (radek == null) return "";
         return Normalizer.normalize(radek, Normalizer.Form.NFD)
                 .replaceAll("\\p{M}", "").trim().toLowerCase();
     }

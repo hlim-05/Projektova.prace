@@ -20,10 +20,11 @@ public class PrikazJdi implements IPrikaz {
         if (stav == StavVychodu.ZAMCENY) {
             return "Dveře jsou zamčené.";
         }
-        if (stav == StavVychodu.HESLO) {
+        if (stav == StavVychodu.HESLO
+                && (parametry.length != 2 || !parametry[1].equals(vychod.getPodminka()))) {
             return "Dveře jsou zavřené. Odemkne je jen správné heslo.";
         }
-        if (stav == StavVychodu.TMA && !herniPlan.getInventar().obsahuje(vychod.getPodminka())) {
+        if (stav == StavVychodu.TMA && !herniPlan.getInventar().maPredmet(vychod.getPodminka())) {
             return "Je tam tma, schody nevidíš.";
         }
 

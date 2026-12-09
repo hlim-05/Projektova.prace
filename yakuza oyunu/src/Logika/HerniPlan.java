@@ -4,14 +4,18 @@ import java.io.IOException;
 
 public class HerniPlan {
     private Lokace aktualniLokace;
-    private final Inventar inventar = new Inventar();
+    private final Promenne promenne = new Promenne();
+    private final Inventar inventar = new Inventar(promenne);
+    private final NacitaniDat nacitac = new NacitaniDat();
     private boolean vyhra = false;
     private boolean prohra = false;
 
     public HerniPlan() {
-        NacitaniDat nacitac = new NacitaniDat();
         try {
             nacitac.nactiPredmety();
+            nacitac.nactiUkoly();
+            nacitac.nactiPostavy();
+            nacitac.nactiDialogy();
             nacitac.nactiLokace();
         } catch (IOException e) {
             throw new IllegalStateException("Nepodařilo se načíst data hry: " + e.getMessage(), e);
@@ -32,7 +36,11 @@ public class HerniPlan {
 
     public Inventar getInventar() { return inventar; }
 
-    public boolean isVyhra() { return vyhra; }
+    public java.util.Collection<Ukol> getUkoly() {
+        return nacitac.getUkoly().values();
+    }
+
+    public boolean isVyhra() { return vyhra || promenne.getOltarZapalen(); }
     public void setVyhra(boolean vyhra) { this.vyhra = vyhra; }
 
     public boolean isProhra() { return prohra; }

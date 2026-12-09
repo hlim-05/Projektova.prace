@@ -12,7 +12,7 @@ public class PrikazVezmi implements IPrikaz {
         if (parametry.length == 0) {
             return "Co chceš vzít?";
         }
-        return herniPlan.getInventar().vezmi(parametry[0], herniPlan.getAktualniLokace());
+        return herniPlan.getInventar().vezmi(String.join(" ", parametry), herniPlan.getAktualniLokace());
     }
 
     @Override

@@ -1,91 +1,79 @@
-/*package Testy;
+
+package Testy;
 
 import Logika.Hra;
+
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
+
 import static org.junit.jupiter.api.Assertions.*;
 
-public class HraTest {
+class HraTest {
 
-    @Test
-    void testPrikazInventar() {
-        Hra hra = new Hra();
+    private Hra hra;
 
-        hra.inventar.vezmi("koule");
-
-        String vysledek = hra.zpracuj("inventar");
-
-        assertTrue(vysledek.contains("koule"));
+    @BeforeEach
+    void nastaveni() {
+        hra = new Hra();
     }
 
     @Test
-    void testNeznamyPrikaz() {
-        Hra hra = new Hra();
-
-        hra.inventar.vezmi("koule");
-        String puvodniInventar = hra.zpracuj("inventar");
-
-        String vysledek = hra.zpracuj("nesmysl");
-
-        assertNotNull(vysledek);
-        assertNotEquals(puvodniInventar, vysledek);
-        assertEquals(puvodniInventar, hra.zpracuj("inventar"));
-    }
-    @Test
-    void testPrikazPoloz() {
-        Hra hra = new Hra();
-        hra.inventar.vezmi("koule");
-
-        hra.zpracuj("poloz koule");
-
-        assertFalse(hra.inventar.inventar.contains("koule"));
+    void prikazInventar() {
+        assertEquals("Nemáš u sebe nic.", hra.zpracujPrikaz("inventar"));
     }
 
     @Test
-    void testPolozNeexistujiciPredmet() {
-        Hra hra = new Hra();
-        hra.inventar.vezmi("kniha");
-
-        hra.zpracuj("poloz klic");
-
-        assertEquals(1, hra.inventar.inventar.size());
-        assertTrue(hra.inventar.inventar.contains("kniha"));
+    void neznamyPrikaz() {
+        assertEquals("Tomu nerozumím. Seznam příkazů zobrazíš příkazem nápověda.", hra.zpracujPrikaz("neco"));
     }
 
     @Test
-    void testChybejiciArgument() {
-        Hra hra = new Hra();
-        hra.inventar.vezmi("koule");
-
-        String vysledek = hra.zpracuj("poloz");
-
-        assertNotNull(vysledek);
-        assertEquals(1, hra.inventar.inventar.size());
-        assertTrue(hra.inventar.inventar.contains("koule"));
-    }
-    @Test
-    void testPrazdnyPrikaz() {
-        Hra hra = new Hra();
-
-        assertDoesNotThrow(() -> hra.zpracuj(""));
-        assertTrue(hra.inventar.inventar.isEmpty());
+    void pouzijBezPredmetu() {
+        assertEquals(
+                "Tento předmět nemáš.",
+                hra.zpracujPrikaz("pouzij pochoden oltar")
+        );
     }
 
     @Test
-    void testVezmiBezArgumentu() {
-        Hra hra = new Hra();
-
-        assertDoesNotThrow(() -> hra.zpracuj("vezmi"));
-        assertTrue(hra.inventar.inventar.isEmpty());
+    void neuplnyPrikazPouzij() {
+        assertEquals("Co chceš použít a na co?", hra.zpracujPrikaz("pouzij"));
     }
 
     @Test
-    void testNezavisleInventare() {
-        Hra hra1 = new Hra();
-        Hra hra2 = new Hra();
-
-        hra1.inventar.vezmi("koule");
-
-        assertTrue(hra1.inventar.inventar.contains("koule"));
-        assertTrue(hra2.inventar.inventar.isEmpty());
+    void doKryptyJePotrebaPochoden() {
+        assertTrue(hra.zpracujPrikaz("jdi východ").contains("Jidelna"));
+        assertTrue(hra.zpracujPrikaz("prozkoumej skříňka").contains("našel"));
+        assertEquals("Je tam tma, schody nevidíš.", hra.zpracujPrikaz("jdi dolů"));
+        assertTrue(hra.zpracujPrikaz("vezmi pochodeň").contains("Vzal jsi"));
+        assertEquals("Co chceš použít a na co?", hra.zpracujPrikaz("použij pochodeň"));
+        assertTrue(hra.zpracujPrikaz("jdi dolů").contains("Krypta"));
     }
-}*/
+
+    @Test
+    void pecetLzeZiskatAHruVyhrat() {
+        hra.zpracujPrikaz("jdi vychod");
+        hra.zpracujPrikaz("prozkoumej skrinka");
+        hra.zpracujPrikaz("vezmi pochoden");
+        hra.zpracujPrikaz("jdi dolu");
+        assertTrue(hra.zpracujPrikaz("jdi vychod 0000").contains("heslo"));
+        assertTrue(hra.zpracujPrikaz("jdi vychod 1868").contains("Svatyne"));
+        hra.zpracujPrikaz("vezmi pecet svateho plamene");
+        hra.zpracujPrikaz("jdi zapad 1868");
+        hra.zpracujPrikaz("jdi nahoru");
+        hra.zpracujPrikaz("jdi zapad");
+        assertEquals("Zažehl jsi plamen na oltáři.",
+                hra.zpracujPrikaz("pouzij pecet svateho plamene na oltar"));
+        assertTrue(hra.konecHry());
+    }
+
+    @Test
+    void predaniPredmetuViceSlovy() {
+        hra.zpracujPrikaz("jdi vychod");
+        assertTrue(hra.zpracujPrikaz("vezmi rýžová koule").contains("Vzal jsi"));
+        hra.zpracujPrikaz("jdi zapad");
+        hra.zpracujPrikaz("jdi zapad");
+        assertTrue(hra.zpracujPrikaz("mluv sato").contains("1)"));
+        assertTrue(hra.zpracujPrikaz("dej rýžová koule sato").contains("Úkol splněn"));
+    }
+}

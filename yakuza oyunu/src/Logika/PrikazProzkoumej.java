@@ -14,7 +14,7 @@ public class PrikazProzkoumej implements IPrikaz {
         }
 
         return herniPlan.getInventar().prozkoumej(
-                parametry[0],
+                String.join(" ", parametry),
                 herniPlan.getAktualniLokace()
         );
     }
