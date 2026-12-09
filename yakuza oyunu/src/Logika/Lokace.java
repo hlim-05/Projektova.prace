@@ -38,4 +38,22 @@ public class Lokace {
     public String getPopis() {
         return popis;
     }
+    private final ArrayList<Vychod> vychody = new ArrayList<>();
+
+    public void pridejVychod(Vychod vychod) {
+        vychody.add(vychod);
+    }
+
+    public ArrayList<Vychod> getVychody() {
+        return vychody;
+    }
+
+    public Vychod najdiVychod(String smer) {
+        for (Vychod v : vychody) {
+            if (v.getSmer().equals(smer)) {
+                return v;
+            }
+        }
+        return null;
+    }
 }
