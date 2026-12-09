@@ -99,5 +99,12 @@ public class Inventar {
 
     public void pridejPredmet(Predmet predmet) {
         inventar.add(predmet);
+    public boolean maPredmet(String klicoveSlovo) {
+        for (Predmet p : inventar) {
+            if (p.getKlicoveSlovo().equals(klicoveSlovo)) {
+                return true;
+            }
+        }
+        return false;
     }
 }
