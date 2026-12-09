@@ -1,0 +1,3 @@
+# klicoveSlovo;nazev;popis;ukol
+
+sato;Starý mnich Sato;Mnich, který přežil požár chrámu v Kamenné zahradě.;sato_ukol
