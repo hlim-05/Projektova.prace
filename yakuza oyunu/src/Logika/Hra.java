@@ -14,7 +14,11 @@ public class Hra implements IHra {
         platnePrikazy.vlozPrikaz(new PrikazKonec(this));
         platnePrikazy.vlozPrikaz(new PrikazJdi(herniPlan));
         platnePrikazy.vlozPrikaz(new PrikazVezmi(herniPlan));
-        // sem kolegové přidají další příkazy
+        platnePrikazy.vlozPrikaz(new PrikazInventar(herniPlan));
+        platnePrikazy.vlozPrikaz(new PrikazPoloz(herniPlan));
+        platnePrikazy.vlozPrikaz(new PrikazProzkoumej(herniPlan));
+        platnePrikazy.vlozPrikaz(new PrikazPouzij(herniPlan));
+        // sem přidat další příkazy
     }
 
     @Override
