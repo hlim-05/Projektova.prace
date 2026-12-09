@@ -2,7 +2,28 @@ package Logika;
 
 import java.util.Collection;
 
-public class PrikazUkol {
+public class PrikazUkol implements IPrikaz {
+
+    private final HerniPlan herniPlan;
+
+    public PrikazUkol(HerniPlan herniPlan) {
+        this.herniPlan = herniPlan;
+    }
+
+    public PrikazUkol() {
+        this(null);
+    }
+
+    @Override
+    public String provedPrikaz(String... parametry) {
+        return proved(herniPlan.getUkoly());
+    }
+
+    @Override
+    public String getNazev() {
+        return "ukol";
+    }
+
 
     public String proved(Collection<Ukol> ukoly) {
         String vypis = "";

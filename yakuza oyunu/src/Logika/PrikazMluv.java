@@ -1,6 +1,27 @@
 package Logika;
 
-public class PrikazMluv {
+public class PrikazMluv implements IPrikaz {
+
+    private final HerniPlan herniPlan;
+
+    public PrikazMluv(HerniPlan herniPlan) {
+        this.herniPlan = herniPlan;
+    }
+
+    public PrikazMluv() {
+        this(null);
+    }
+
+    @Override
+    public String provedPrikaz(String... parametry) {
+        return proved(String.join(" ", parametry), herniPlan.getAktualniLokace());
+    }
+
+    @Override
+    public String getNazev() {
+        return "mluv";
+    }
+
 
     private Postava aktivniPostava;
 

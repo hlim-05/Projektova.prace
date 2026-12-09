@@ -60,7 +60,7 @@
                 <configuration>
                     <archive>
                         <manifest>
-                            <mainClass>Logika.Main</mainClass>
+                            <mainClass>UiText.Start</mainClass>
                         </manifest>
                     </archive>
                 </configuration>

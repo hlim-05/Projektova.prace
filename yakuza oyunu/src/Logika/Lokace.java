@@ -1,14 +1,18 @@
 package Logika;
 
 import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 public class Lokace {
     private final int cislo;
     private final String nazev;
     private final String popis;
-    private final ArrayList<Predmet> predmety;
+    private ArrayList<Predmet> predmety;
+    private final Map<Smer, Vychod> vychody = new EnumMap<>(Smer.class);
+
     private final ArrayList<Predmet> skrytePredmety = new ArrayList<>();
-    private final ArrayList<Vychod> vychody = new ArrayList<>();
     private final ArrayList<Postava> postavy = new ArrayList<>();
 
     public Lokace(int cislo, String nazev, String popis) {
@@ -20,14 +24,6 @@ public class Lokace {
 
     public void pridejPredmet(Predmet predmet) {
         predmety.add(predmet);
-    }
-
-    public void pridejSkrytePredmety(Predmet predmet) {
-        skrytePredmety.add(predmet);
-    }
-
-    public ArrayList<Predmet> getSkrytePredmety() {
-        return skrytePredmety;
     }
 
     public ArrayList<Predmet> getPredmety() {
@@ -49,6 +45,7 @@ public class Lokace {
     public String getPopis() {
         return popis;
     }
+
     public void pridejPostavu(Postava postava) {
         postavy.add(postava);
     }
@@ -66,20 +63,37 @@ public class Lokace {
         return null;
     }
 
-    public void pridejVychod(Vychod vychod) {
-        vychody.add(vychod);
+    public void pridejSkrytePredmety(Predmet predmet) {
+        skrytePredmety.add(predmet);
     }
 
-    public ArrayList<Vychod> getVychody() {
-        return vychody;
+    public ArrayList<Predmet> getSkrytePredmety() {
+        return skrytePredmety;
     }
 
-    public Vychod najdiVychod(String smer) {
-        for (Vychod v : vychody) {
-            if (v.getSmer().equals(smer)) {
-                return v;
-            }
-        }
-        return null;
+    public java.util.Set<Smer> getSmery() {
+        return java.util.Collections.unmodifiableSet(vychody.keySet());
+    }
+
+    public void setVychod(Smer smer, Vychod vychod) {
+        vychody.put(smer, vychod);
+    }
+
+    public Vychod getVychod(Smer smer) {
+        return vychody.get(smer);
+    }
+
+    public String dlouhyPopis() {
+        String smery = vychody.keySet().stream()
+                .map(Smer::getText)
+                .collect(Collectors.joining(", "));
+        String viditelnePredmety = predmety.stream()
+                .map(Predmet::getNazev).collect(Collectors.joining(", "));
+        String pritomnePostavy = postavy.stream()
+                .map(Postava::getNazev).collect(Collectors.joining(", "));
+        return nazev + "\n" + popis
+                + "\nPředměty: " + viditelnePredmety
+                + "\nPostavy: " + pritomnePostavy
+                + "\nVýchody: " + smery;
     }
 }

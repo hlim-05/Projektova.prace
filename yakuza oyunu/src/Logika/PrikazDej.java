@@ -1,6 +1,33 @@
 package Logika;
 
-public class PrikazDej {
+public class PrikazDej implements IPrikaz {
+
+    private final HerniPlan herniPlan;
+
+    public PrikazDej(HerniPlan herniPlan) {
+        this.herniPlan = herniPlan;
+    }
+
+    public PrikazDej() {
+        this(null);
+    }
+
+    @Override
+    public String provedPrikaz(String... parametry) {
+        if (parametry.length < 2) {
+            return "Co a komu chceš dát?";
+        }
+        String vstup = String.join(" ", parametry);
+        int mezera = vstup.lastIndexOf(' ');
+        return proved(vstup.substring(0, mezera), vstup.substring(mezera + 1),
+                herniPlan.getInventar(), herniPlan.getAktualniLokace());
+    }
+
+    @Override
+    public String getNazev() {
+        return "dej";
+    }
+
 
     public String proved(String vec, String jmeno,
                          Inventar inventar, Lokace lokace) {

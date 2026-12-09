@@ -10,6 +10,7 @@ import java.util.List;
 public class NacitaniDat {
     private HashMap<String, Predmet> predmety = new HashMap<>();
     private ArrayList<Lokace> lokace = new ArrayList<>();
+
     private HashMap<String, Ukol> ukoly = new HashMap<>();
     private HashMap<String, Postava> postavy = new HashMap<>();
 
@@ -37,38 +38,19 @@ public class NacitaniDat {
 
     public void nactiLokace() throws IOException {
         List<String> radky = Files.readAllLines(Path.of("yakuza oyunu/Data/lokace.txt"));
+        HashMap<Integer, Lokace> podleCisla = new HashMap<>();
 
+        // 1. průchod: vytvoří lokace a rozmístí předměty
         for (String radek : radky) {
-            if (radek.isBlank() || radek.startsWith("#")) {
-                continue;
-            }
+            if (radek.isBlank() || radek.startsWith("#")) continue;
             String[] udaje = radek.split(";");
 
-            Lokace novaLokace = new Lokace(
-                    Integer.parseInt(udaje[0]),
-                    udaje[1],
-                    udaje[2]
-            );
-
-            if (!udaje[3].equals("none")) {
-                String[] vychodyPole = udaje[3].split("\\|");
-                for (String cast : vychodyPole) {
-                    String[] data = cast.split(":");
-                    String smer = data[0].trim().toLowerCase();
-                    int cil = Integer.parseInt(data[1].trim());
-                    String stav = data[2].trim().toLowerCase();
-                    String podminka = data[3].trim();
-                    novaLokace.pridejVychod(new Vychod(smer, cil, stav, podminka));
-                }
-            }
+            Lokace novaLokace = new Lokace(Integer.parseInt(udaje[0]), udaje[1], udaje[2]);
 
             if (!udaje[4].equals("none")) {
-                String[] seznamPredmetu = udaje[4].split(",");
-                for (String klic : seznamPredmetu) {
+                for (String klic : udaje[4].split(",")) {
                     Predmet predmet = predmety.get(Predmet.normalizujNazev(klic));
-                    if (predmet != null) {
-                        novaLokace.pridejPredmet(predmet);
-                    }
+                    if (predmet != null) novaLokace.pridejPredmet(predmet);
                 }
             }
             if (!udaje[5].equals("none")) {
@@ -91,6 +73,26 @@ public class NacitaniDat {
                 }
             }
             lokace.add(novaLokace);
+            podleCisla.put(novaLokace.getCislo(), novaLokace);
+        }
+        // 2. průchod: propojí lokace východy (cíl už musí existovat)
+        for (String radek : radky) {
+            if (radek.isBlank() || radek.startsWith("#")) {
+                continue;
+            }
+            String[] udaje = radek.split(";");
+            if (udaje[3].equals("none")) {
+                continue;
+            }
+            Lokace odkud = podleCisla.get(Integer.parseInt(udaje[0]));
+            for (String vychodText : udaje[3].split("\\|")) {
+                String[] cast = vychodText.split(":");   // smer:cislo:stav:podminka
+                Smer smer = Smer.zTextu(cast[0]);
+                Lokace kam = podleCisla.get(Integer.parseInt(cast[1]));
+                StavVychodu stav = StavVychodu.valueOf(cast[2].toUpperCase());
+                String podminka = cast[3].equals("none") ? null : cast[3];
+                odkud.setVychod(smer, new Vychod(kam, stav, podminka));
+            }
         }
     }
 

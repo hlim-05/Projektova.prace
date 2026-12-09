@@ -164,7 +164,7 @@ class InventarTest {
     }
 
     @Test
-    void zapalPochoden() {
+    void pouzijPochodenBezCile() {
         Promenne promenne = new Promenne();
         Inventar inventar = new Inventar(promenne);
 
@@ -180,31 +180,7 @@ class InventarTest {
 
         String vysledek = inventar.pouzij("pochoden", null, mistnost);
 
-        assertEquals("Zapálil jsi pochodeň.", vysledek);
-        assertTrue(promenne.getPochodenZapalena());
-    }
-
-    @Test
-    void zapalJizZapalenouPochoden() {
-        Promenne promenne = new Promenne();
-        Inventar inventar = new Inventar(promenne);
-
-        Lokace mistnost = new Lokace(1, "Jídelna", "Popis.");
-
-        Predmet pochoden = new Predmet(
-                new ArrayList<>(Arrays.asList("pochoden")),
-                "Pochodeň", true, "nic", false, "Stará pochodeň."
-        );
-
-        mistnost.pridejPredmet(pochoden);
-        inventar.vezmi("pochoden", mistnost);
-
-        inventar.pouzij("pochoden", null, mistnost);
-
-        String vysledek = inventar.pouzij("pochoden", null, mistnost);
-
-        assertEquals("Pochodeň už hoří.", vysledek);
-        assertTrue(promenne.getPochodenZapalena());
+        assertEquals("Nic takového tu není.", vysledek);
     }
 
     @Test

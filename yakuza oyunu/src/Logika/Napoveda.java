@@ -1,6 +1,23 @@
 package Logika;
 
-public class Napoveda {
+public class Napoveda implements IPrikaz {
+
+    private final HerniPlan herniPlan;
+
+    public Napoveda(HerniPlan herniPlan) {
+        this.herniPlan = herniPlan;
+    }
+
+    @Override
+    public String provedPrikaz(String... parametry) {
+        return proved(herniPlan.getAktualniLokace());
+    }
+
+    @Override
+    public String getNazev() {
+        return "napoveda";
+    }
+
 
     public String proved(Lokace aktualniLokace) {
         StringBuilder sb = new StringBuilder();
@@ -11,20 +28,17 @@ public class Napoveda {
         sb.append("- poloz <predmet> : polozi predmet z inventare do lokace\n");
         sb.append("- inventar : vypise predmety v inventari\n");
         sb.append("- prozkoumej <predmet> : vypise podrobny popis predmetu\n");
-        sb.append("- pouzij <predmet> [na <objekt>] : pouzije predmet, napr. pouzij pochoden nebo pouzij pecet oltar\n");
+        sb.append("- pouzij <predmet> <cil> : pouzije predmet, napr. pouzij pecet na oltar\n");
+        sb.append("- mluv <postava>, dej <predmet> <postava>, ukol, konec\n");
         sb.append("- napoveda : vypise tento seznam prikazu");
 
         if (aktualniLokace != null) {
             sb.append("\n\nCo muzes udelat tady (").append(aktualniLokace.getNazev()).append("):\n");
 
-            if (aktualniLokace.getVychody() != null && !aktualniLokace.getVychody().isEmpty()) {
-                sb.append("- muzes zkusit jit smerem: ");
-                for (int i = 0; i < aktualniLokace.getVychody().size(); i++) {
-                    sb.append(aktualniLokace.getVychody().get(i).getSmer());
-                    if (i < aktualniLokace.getVychody().size() - 1) {
-                        sb.append(", ");
-                    }
-                }
+            if (!aktualniLokace.getSmery().isEmpty()) {
+                sb.append("- můžeš zkusit jít směrem: ");
+                sb.append(aktualniLokace.getSmery().stream().map(Smer::getText)
+                        .collect(java.util.stream.Collectors.joining(", ")));
                 sb.append("\n");
             }
 
@@ -53,13 +67,13 @@ public class Napoveda {
                     sb.append("- zkus prohledat skrinku a pro cestu dolu do krypty budes potrebovat pochoden");
                     break;
                 case 5:
-                    sb.append("- v zahrade je mnich Sato (az doplnis dialogy a ukoly)");
+                    sb.append("- v zahrade je mnich Sato");
                     break;
                 case 6:
-                    sb.append("- u dveri na vychod se zadava ctyrmistne heslo");
+                    sb.append("- u dveří na východ zadej čtyřmístné heslo příkazem jdi vychod <heslo>");
                     break;
                 case 7:
-                    sb.append("- vezmi pecet ze svateho oltare");
+                    sb.append("- vezmi pečeť ze svatého oltáře. Zpět se vrať příkazem jdi zapad <heslo>");
                     break;
                 default:
                     sb.append("- rozhledni se po okoli");

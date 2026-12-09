@@ -72,36 +72,11 @@ public class Inventar {
         return predmet.getTextPoProzkoumani();
     }
 
-    public String pouzij(String vstup, Lokace lokace) {
-        int oddelovac = vstup.indexOf(" na ");
-        if (oddelovac >= 0) {
-            return pouzij(vstup.substring(0, oddelovac), vstup.substring(oddelovac + 4), lokace);
-        }
-        if (maPredmet(vstup)) {
-            return pouzij(vstup, null, lokace);
-        }
-        for (int mezera = vstup.lastIndexOf(' '); mezera > 0; mezera = vstup.lastIndexOf(' ', mezera - 1)) {
-            String nazev = vstup.substring(0, mezera);
-            if (maPredmet(nazev)) {
-                return pouzij(nazev, vstup.substring(mezera + 1), lokace);
-            }
-        }
-        return "Tento předmět nemáš.";
-    }
-
     public String pouzij(String vec1, String vec2, Lokace lokace) {
         Predmet cinitel = najdiPredmet(vec1);
         if (cinitel == null) {
             return "Tento předmět nemáš.";
         }
-        if (cinitel.odpovidaNazvu("pochoden") && vec2 == null) {
-            if (promenne.getPochodenZapalena()) {
-                return "Pochodeň už hoří.";
-            }
-            promenne.setPochodenZapalena(true);
-            return "Zapálil jsi pochodeň.";
-        }
-
         Predmet cil = najdiPredmet(vec2, lokace.getPredmety());
         if (cil == null) {
             return "Nic takového tu není.";
@@ -141,7 +116,4 @@ public class Inventar {
         return najdiPredmet(klicoveSlovo) != null;
     }
 
-    public boolean maSvetlo(String klicoveSlovo) {
-        return promenne.getPochodenZapalena() && maPredmet(klicoveSlovo);
-    }
 }
