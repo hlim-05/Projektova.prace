@@ -1,4 +1,3 @@
 package Logika;
 
-public enum StavVychodu {
-}
+public enum StavVychodu { VOLNY, ZAMCENY, TMA, HESLO }
