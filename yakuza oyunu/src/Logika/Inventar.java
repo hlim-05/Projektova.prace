@@ -83,6 +83,7 @@ public class Inventar {
         if (cil == null) {
             return "Nic takového tu není.";
         }
+
         if(cinitel.getPouzitiNa().equals(cil.getKlicoveSlovo())){
             return "Použil jsi " + cinitel.getNazev() + " na " + cil.getNazev() + ".";
         }
