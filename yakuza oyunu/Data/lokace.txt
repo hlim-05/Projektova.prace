@@ -1,15 +1,15 @@
 # cislo;nazev;popis;vychody;predmety;postavy;skrytePredmety
 
-1;Popelove nadvori;Probouzis se v popelu na miste vyhoreleho chramu. Uprostred stoji ohorely oltar.;sever:2:volny:none|zapad:5:volny:none|vychod:4:volny:none;oltar;none;none
+1;Popelove nadvori;Stojis v hromade popela na miste vyhoreleho chramu. Uprostred stoji ohorely oltar.;sever:2:volny:none|zapad:5:volny:none|vychod:4:volny:none;oltar;none;none
 
-2;Archiv;Napul shorele regaly archivu. Na polici lezi chramova kniha. Na vychode jsou zamcene dvere.;jih:1:volny:none|vychod:3:zamceny:klic;kniha,dvere;none;none
+2;Archiv;Napul shorele regaly archivu. Na polici lezi nekolik knih. Na vychode jsou zamcene dvere.;jih:1:volny:none|vychod:3:zamceny:klic;kniha,dvere;none;none
 
-3;Opatova komnata;Pokoj opata. Na stole lezi Opatův denik.;zapad:2:zamceny:klic;denik;none;none
+3;Opatova komnata;Pokoj opata. Na stole lezi pohazene opatovi veci.;zapad:2:zamceny:klic;denik;none;none
 
-4;Jidelna;Vyhorela jidelna. Na stole lezi ryzova koule. Vedle stolu je stara skrinka. Dolů vedou kamenne schody.;zapad:1:volny:none|dolu:6:tma:pochoden;koule,skrinka;none;pochoden
+4;Jidelna;Vyhorela jidelna. Na stole lezi zbytky jidla. Vedle stolu je stara skrinka. Dolů vedou kamenne schody.;zapad:1:volny:none|dolu:6:tma:pochoden;koule,skrinka;none;pochoden
 
 5;Kamenna zahrada;V zahrade zije stary mnich Sato, ktery prezil pozar.;vychod:1:volny:none;none;sato;none
 
 6;Krypta;Tmava a vlhka podzemni krypta. Na vychode jsou kamenne dvere se ctyrmistnym heslem.;nahoru:4:volny:none|vychod:7:heslo:1868;dvere;none;none
 
-7;Svatyne;Mala posvatna mistnost. Na kamennem oltari lezi Pecet svateho plamene.;zapad:6:heslo:1868;pecet;none;none
+7;Svatyne;Mala posvatna mistnost. Na kamennem oltari lezi posvatne artefakty.;zapad:6:heslo:1868;pecet;none;none
