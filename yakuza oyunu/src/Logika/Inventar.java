@@ -54,20 +54,20 @@ public class Inventar {
     }
 
     public String prozkoumej(String vec, Lokace lokace) {
-        Predmet predmet = najdiPredmet(vec);
-        if (predmet != null) {
-            return predmet.getTextPoProzkoumani();
-        }
-        predmet = najdiPredmet(vec, lokace.getPredmety());
+        Predmet predmet = najdiPredmet(vec, lokace.getPredmety());
         if (predmet == null) {
             return "Nic takového tu není.";
         }
-        if (predmet.odpovidaNazvu("skrinka") && !promenne.getSkrinkaProzkoumana()
-                && !lokace.getSkrytePredmety().isEmpty()) {
-            Predmet skryty = lokace.getSkrytePredmety().removeFirst();
-            lokace.pridejPredmet(skryty);
-            promenne.setSkrinkaProzkoumana(true);
-            return "Otevřel jsi skříňku. Uvnitř jsi našel " + skryty.getNazev() + ".";
+        if (!predmet.getProzkouman()) {
+            Predmet skryty = predmet.getSkrytyPredmet();
+            if (skryty != null) {
+                lokace.pridejPredmet(skryty);
+                System.out.println(
+                        predmet.getNazev() + " skrývá: " + skryty.getNazev()
+                );
+            }
+            predmet.setProzkouman(true);
+            return predmet.getTextPredProzkoumani();
         }
         return predmet.getTextPoProzkoumani();
     }

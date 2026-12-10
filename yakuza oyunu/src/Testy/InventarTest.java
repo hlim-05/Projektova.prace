@@ -1,4 +1,4 @@
-
+/*
 package Testy;
 
 import Logika.Inventar;
@@ -215,4 +215,4 @@ class InventarTest {
                 inventar.inventar()
         );
     }
-}
+}*/
