@@ -18,7 +18,13 @@ public class PrikazJdi implements IPrikaz {
 
         StavVychodu stav = vychod.getStav();
         if (stav == StavVychodu.ZAMCENY) {
-            return "Dveře jsou zamčené.";
+            if (!herniPlan.getInventar().maPredmet("klic")) {
+                return "Dveře jsou zamčené.";
+            }
+            herniPlan.getInventar().odeberPredmet(herniPlan.getInventar().najdiPredmet("klic"));
+            vychod.setStav(StavVychodu.VOLNY);
+            Vychod opacnyVychod = vychod.getCil().getVychod(Smer.ZAPAD);
+            opacnyVychod.setStav(StavVychodu.VOLNY);
         }
         if (stav == StavVychodu.HESLO
                 && (parametry.length != 2 || !parametry[1].equals(vychod.getPodminka()))) {

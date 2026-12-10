@@ -25,6 +25,7 @@ public class Hra implements IHra {
         platnePrikazy.vlozPrikaz(new PrikazUkol(herniPlan));
         platnePrikazy.vlozPrikaz(new Napoveda(herniPlan));
         platnePrikazy.vlozPrikaz(new PrikazRozhledniSe(herniPlan));
+        platnePrikazy.vlozPrikaz(new PrikazHeslo(herniPlan));
     }
 
     @Override
