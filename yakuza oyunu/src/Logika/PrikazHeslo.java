@@ -2,7 +2,6 @@ package Logika;
 
 public class PrikazHeslo implements IPrikaz{
     private final HerniPlan herniPlan;
-    private int spatnePokusy = 0;
 
     public PrikazHeslo(HerniPlan herniPlan) {
         this.herniPlan = herniPlan;
@@ -22,8 +21,8 @@ public class PrikazHeslo implements IPrikaz{
             return "Jaké heslo?";
         }
         if (!parametry[0].equals("1868")) {
-            spatnePokusy++;
-            if (spatnePokusy >= 3) {
+            herniPlan.getPromenne().zvysPocetChybnychHesel();
+            if (herniPlan.getPromenne().getPocetChybnychHesel() >= 3) {
                 herniPlan.setProhra(true);
                 return "Zadal jsi třikrát špatné heslo. Dveře se navždy zapečetily.";
             }

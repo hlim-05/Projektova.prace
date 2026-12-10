@@ -45,4 +45,8 @@ public class HerniPlan {
 
     public boolean isProhra() { return prohra; }
     public void setProhra(boolean prohra) { this.prohra = prohra; }
+
+    public Promenne getPromenne() {
+        return promenne;
+    }
 }
