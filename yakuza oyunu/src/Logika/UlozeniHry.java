@@ -36,7 +36,6 @@ public class UlozeniHry {
         }
 
         Promenne promenne = plan.getPromenne();
-        radky.add("promenna;skrinkaProzkoumana;" + promenne.getSkrinkaProzkoumana());
         radky.add("promenna;oltarZapalen;" + promenne.getOltarZapalen());
         radky.add("promenna;spatnePokusy;" + promenne.getSpatnePokusy());
 
@@ -91,7 +90,6 @@ public class UlozeniHry {
 
     private static void nastavPromennou(Promenne promenne, String nazev, String hodnota) throws IOException {
         switch (nazev) {
-            case "skrinkaProzkoumana" -> promenne.setSkrinkaProzkoumana(Boolean.parseBoolean(hodnota));
             case "oltarZapalen" -> promenne.setOltarZapalen(Boolean.parseBoolean(hodnota));
             case "spatnePokusy" -> promenne.setSpatnePokusy(Integer.parseInt(hodnota));
             default -> throw new IOException("Neznámá proměnná: " + nazev);

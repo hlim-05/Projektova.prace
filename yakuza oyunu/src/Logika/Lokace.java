@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.stream.Collectors;
+import java.util.Objects;
 
 public class Lokace {
     private final int cislo;
@@ -88,7 +89,7 @@ public class Lokace {
                 .map(Smer::getText)
                 .collect(Collectors.joining(", "));
         String viditelnePredmety = predmety.stream()
-                .map(Predmet::getNazev).collect(Collectors.joining(", "));
+                .filter(Objects::nonNull).map(Predmet::getNazev).collect(Collectors.joining(", "));
         String pritomnePostavy = postavy.stream()
                 .map(Postava::getNazev).collect(Collectors.joining(", "));
         return nazev + "\n" + popis

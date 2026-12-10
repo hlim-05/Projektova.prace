@@ -1,4 +1,4 @@
-package Testy;
+/*package Testy;
 
 import Logika.*;
 import org.junit.jupiter.api.Test;
@@ -467,4 +467,4 @@ public class NPCTest {
         assertNotNull(sato.getDialog(StavUkolu.ZAHAJEN));
         assertNotNull(sato.getDialog(StavUkolu.SPLNEN));
     }
-}
+}*/

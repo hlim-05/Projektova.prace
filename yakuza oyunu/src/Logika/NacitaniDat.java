@@ -20,18 +20,64 @@ public class NacitaniDat {
             if (radek.isBlank() || radek.startsWith("#")) {
                 continue;
             }
-            String[] udaje = radek.split(";");
+            String[] udaje = radek.split(";",-1);
+
+            List<String> klicovaSlova = new ArrayList<>();
+
+            for (String slovo : udaje[0].split(",")) {
+                klicovaSlova.add(slovo.trim());
+            }
 
             Predmet predmet = new Predmet(
-                    List.of(udaje[0].split(",")),
+                    klicovaSlova,
                     udaje[1],
                     Boolean.parseBoolean(udaje[2]),
                     udaje[3],
                     Boolean.parseBoolean(udaje[4]),
-                    udaje[5]
+                    udaje[5],
+                    udaje[6]
             );
+
             for (String slovo : predmet.getKlicovaSlova()) {
                 predmety.put(Predmet.normalizujNazev(slovo), predmet);
+            }
+        }
+
+        for (String radek : radky) {
+            if (radek.isBlank() || radek.startsWith("#")) {
+                continue;
+            }
+
+            String[] udaje = radek.split(";", -1);
+
+            // Klíč samotného předmětu, například "stul"
+            String klicPredmetu = udaje[0].split(",")[0].trim();
+
+            // Klíč skrytého předmětu, například "ryzova koule"
+            String skrytyKlic = udaje[7].trim();
+
+            if (!skrytyKlic.equalsIgnoreCase("nic")
+                    && !skrytyKlic.equalsIgnoreCase("none")) {
+
+                Predmet predmet = predmety.get(
+                        Predmet.normalizujNazev(klicPredmetu)
+                );
+
+                Predmet skrytyPredmet = predmety.get(
+                        Predmet.normalizujNazev(skrytyKlic)
+                );
+
+                if (predmet == null || skrytyPredmet == null) {
+                    throw new IOException(
+                            "Nepodařilo se propojit skrytý předmět: " + skrytyKlic
+                    );
+                }
+
+                predmet.setSkrytyPredmet(skrytyPredmet);
+
+                System.out.println(
+                        predmet.getNazev() + " skrývá: " + skrytyPredmet.getNazev()
+                );
             }
         }
     }
@@ -61,14 +107,6 @@ public class NacitaniDat {
 
                     if (postava != null) {
                         novaLokace.pridejPostavu(postava);
-                    }
-                }
-            }
-            if (udaje.length > 6 && !udaje[6].equals("none")) {
-                for (String klic : udaje[6].split(",")) {
-                    Predmet predmet = predmety.get(Predmet.normalizujNazev(klic));
-                    if (predmet != null) {
-                        novaLokace.pridejSkrytePredmety(predmet);
                     }
                 }
             }
