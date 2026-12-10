@@ -74,10 +74,6 @@ public class NacitaniDat {
                 }
 
                 predmet.setSkrytyPredmet(skrytyPredmet);
-
-                System.out.println(
-                        predmet.getNazev() + " skrývá: " + skrytyPredmet.getNazev()
-                );
             }
         }
     }

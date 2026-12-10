@@ -30,7 +30,12 @@ public class UlozeniHry {
                         + ";" + lokace.getVychod(smer).getStav().name());
             }
         }
-
+        for (Predmet predmet : new java.util.HashSet<>(plan.getVsechnyPredmety().values())) {
+            radky.add("predmet;"
+                    + predmet.getKlicoveSlovo()
+                    + ";"
+                    + predmet.getProzkouman());
+        }
         for (Map.Entry<String, Ukol> zaznam : plan.getUkolyPodleId().entrySet()) {
             radky.add("ukol;" + zaznam.getKey() + ";" + zaznam.getValue().getStav().name());
         }
@@ -81,6 +86,13 @@ public class UlozeniHry {
                     } else if (stav == StavUkolu.SPLNEN) {
                         ukol.spln();
                     }
+                }
+                case "predmet" -> {
+                    Predmet predmet = plan.najdiPredmet(udaje[1]);
+                    if (predmet == null) {
+                        throw new IOException("Neznámý předmět: " + udaje[1]);
+                    }
+                    predmet.setProzkouman(Boolean.parseBoolean(udaje[2]));
                 }
                 case "promenna" -> nastavPromennou(plan.getPromenne(), udaje[1], udaje[2]);
                 default -> throw new IOException("Neznámý řádek v uložené hře: " + radek);

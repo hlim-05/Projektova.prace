@@ -48,6 +48,8 @@ public class HerniPlan {
 
     public java.util.List<Lokace> getVsechnyLokace() { return nacitac.getLokace(); }
 
+    public java.util.HashMap<String, Predmet> getVsechnyPredmety() { return nacitac.getPredmety(); }
+
     public java.util.Map<String, Ukol> getUkolyPodleId() { return nacitac.getUkoly(); }
 
     public Promenne getPromenne() { return promenne; }

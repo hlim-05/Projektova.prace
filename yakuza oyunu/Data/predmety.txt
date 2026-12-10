@@ -14,7 +14,7 @@ pecet,pecet svateho plamene;pečeť svatého plamene;true;oltar;false;Pečeť sv
 
 oltar;oltář;false;nic;false;Oltář pro zažehnutí potřebuje Pečeť svatého plamene.;Oltář pro zažehnutí potřebuje Pečeť svatého plamene.;nic
 
-skrinka;skříňka;false;nic;false;Skříňka. Na dně se ukrývá stará pochodeň;Skříňka je prázdná;pochoden
+skrinka;skříňka;false;nic;false;Skříňka. Na dně se ukrývá stará pochodeň.;Ve skříňce není už nic zajímavého.;pochoden
 
 stul;stůl;false;nic;false;Na stole se nachází poživatelně vypadající rýžová koule.;Na stole jsou jen shnilé zbytky jídla.;ryzova koule
 
