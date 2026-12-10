@@ -46,7 +46,14 @@ public class HerniPlan {
     public boolean isProhra() { return prohra; }
     public void setProhra(boolean prohra) { this.prohra = prohra; }
 
-    public Promenne getPromenne() {
-        return promenne;
+    public java.util.List<Lokace> getVsechnyLokace() { return nacitac.getLokace(); }
+
+    public java.util.Map<String, Ukol> getUkolyPodleId() { return nacitac.getUkoly(); }
+
+    public Promenne getPromenne() { return promenne; }
+
+    // Najde předmět podle klíčového slova (stejnou instanci, jakou drží svět)
+    public Predmet najdiPredmet(String klicoveSlovo) {
+        return nacitac.getPredmety().get(Predmet.normalizujNazev(klicoveSlovo));
     }
 }
