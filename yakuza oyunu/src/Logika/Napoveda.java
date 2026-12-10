@@ -30,6 +30,7 @@ public class Napoveda implements IPrikaz {
         sb.append("- prozkoumej <predmet> : vypise podrobny popis predmetu\n");
         sb.append("- pouzij <predmet> <cil> : pouzije predmet, napr. pouzij pecet na oltar\n");
         sb.append("- mluv <postava>, dej <predmet> <postava>, ukol, konec\n");
+        sb.append("- uloz, nacti : ulozi / nacte rozehranou hru\n");
         sb.append("- napoveda : vypise tento seznam prikazu");
 
         if (aktualniLokace != null) {

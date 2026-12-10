@@ -21,8 +21,9 @@ public class PrikazHeslo implements IPrikaz{
             return "Jaké heslo?";
         }
         if (!parametry[0].equals("1868")) {
-            herniPlan.getPromenne().zvysPocetChybnychHesel();
-            if (herniPlan.getPromenne().getPocetChybnychHesel() >= 3) {
+            Promenne promenne = herniPlan.getPromenne();
+            promenne.setSpatnePokusy(promenne.getSpatnePokusy() + 1);
+            if (promenne.getSpatnePokusy() >= 3) {
                 herniPlan.setProhra(true);
                 return "Zadal jsi třikrát špatné heslo. Dveře se navždy zapečetily.";
             }

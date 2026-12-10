@@ -112,6 +112,10 @@ public class Inventar {
         inventar.add(predmet);
     }
 
+    public java.util.List<Predmet> getPredmety() {
+        return inventar;
+    }
+
     public boolean maPredmet(String klicoveSlovo) {
         return najdiPredmet(klicoveSlovo) != null;
     }
