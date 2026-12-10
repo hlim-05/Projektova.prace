@@ -39,6 +39,8 @@ public class PrikazHeslo implements IPrikaz{
             return "Dveře do Svatyně už jsou odemčené.";
         }
         vychod.setStav(StavVychodu.VOLNY);
+        Vychod opacnyVychod = vychod.getCil().getVychod(Smer.ZAPAD);
+        opacnyVychod.setStav(StavVychodu.VOLNY);
         return "Heslo je správné. Dveře do Svatyně se otevřely.";
     }
 }
