@@ -3,7 +3,7 @@ package Logika;
 public class Promenne {
     private boolean skrinkaProzkoumana = false;
     private boolean oltarZapalen = false;
-    private int pocetChybnychHesel = 0;
+    private int spatnePokusy = 0;
 
     public boolean getSkrinkaProzkoumana() {
         return skrinkaProzkoumana;
@@ -21,15 +21,11 @@ public class Promenne {
         oltarZapalen = hodnota;
     }
 
-    public int getPocetChybnychHesel() {
-        return pocetChybnychHesel;
+    public int getSpatnePokusy() {
+        return spatnePokusy;
     }
 
-    public void setPocetChybnychHesel(int pocet) {
-        pocetChybnychHesel = pocet;
-    }
-
-    public void zvysPocetChybnychHesel() {
-        pocetChybnychHesel++;
+    public void setSpatnePokusy(int hodnota) {
+        spatnePokusy = hodnota;
     }
 }

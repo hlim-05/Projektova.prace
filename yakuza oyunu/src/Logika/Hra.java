@@ -1,16 +1,26 @@
 package Logika;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.text.Normalizer;
 
 public class Hra implements IHra {
 
-    private final HerniPlan herniPlan;
-    private final SeznamPrikazu platnePrikazy;
-    private final PrikazMluv dialog;
+    private static final Path SOUBOR_ULOZENI = Path.of("yakuza oyunu/ulozena_hra.txt");
+
+    private HerniPlan herniPlan;
+    private SeznamPrikazu platnePrikazy;
+    private PrikazMluv dialog;
     private boolean konec = false;
 
     public Hra() {
-        herniPlan = new HerniPlan();
+        zalozHru(new HerniPlan());
+    }
+
+    // Připojí herní plán a zaregistruje příkazy (volá se při startu i po načtení hry)
+    private void zalozHru(HerniPlan plan) {
+        herniPlan = plan;
         platnePrikazy = new SeznamPrikazu();
         platnePrikazy.vlozPrikaz(new PrikazKonec(this));
         platnePrikazy.vlozPrikaz(new PrikazJdi(herniPlan));
@@ -26,6 +36,31 @@ public class Hra implements IHra {
         platnePrikazy.vlozPrikaz(new Napoveda(herniPlan));
         platnePrikazy.vlozPrikaz(new PrikazRozhledniSe(herniPlan));
         platnePrikazy.vlozPrikaz(new PrikazHeslo(herniPlan));
+        platnePrikazy.vlozPrikaz(new PrikazUloz(this));
+        platnePrikazy.vlozPrikaz(new PrikazNacti(this));
+    }
+
+    String ulozHru() {
+        try {
+            UlozeniHry.uloz(herniPlan, SOUBOR_ULOZENI);
+            return "Hra byla uložena.";
+        } catch (IOException e) {
+            return "Hru se nepodařilo uložit: " + e.getMessage();
+        }
+    }
+
+    String nactiHru() {
+        if (!Files.exists(SOUBOR_ULOZENI)) {
+            return "Žádná uložená hra nebyla nalezena.";
+        }
+        try {
+            HerniPlan novyPlan = new HerniPlan();          // 1. výchozí svět z dat
+            UlozeniHry.nacti(novyPlan, SOUBOR_ULOZENI);    // 2. změny z uložené hry
+            zalozHru(novyPlan);                            // 3. teprve teď přepnout
+            return "Hra byla načtena.\n" + herniPlan.getAktualniLokace().dlouhyPopis();
+        } catch (IOException | RuntimeException e) {
+            return "Uloženou hru se nepodařilo načíst, pokračuješ v původní hře. (" + e.getMessage() + ")";
+        }
     }
 
     @Override
