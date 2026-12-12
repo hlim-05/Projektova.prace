@@ -1,4 +1,4 @@
-/*package Testy;
+package Testy;
 
 import Logika.*;
 import org.junit.jupiter.api.Test;
@@ -11,12 +11,12 @@ public class NPCTest {
     void testSplneniUkolu() {
         Predmet koule = new Predmet(
                 "koule", "Rýžová koule",
-                true, "sato", true, "Jídlo pro mnicha."
+                true, "sato", true, "Jídlo pro mnicha.", "Jídlo pro mnicha."
         );
 
         Predmet klic = new Predmet(
                 "klic", "Bronzový klíč",
-                true, "dvere", true, "Starý klíč."
+                true, "dvere", true, "Starý klíč.", "Starý klíč."
         );
 
         Ukol ukol = new Ukol(
@@ -55,7 +55,7 @@ public class NPCTest {
     void testChybejiciPredmet() {
         Predmet klic = new Predmet(
                 "klic", "Bronzový klíč",
-                true, "dvere", true, "Starý klíč."
+                true, "dvere", true, "Starý klíč.", "Starý klíč."
         );
 
         Ukol ukol = new Ukol(
@@ -98,7 +98,7 @@ public class NPCTest {
 
         Predmet koule = new Predmet(
                 "koule", "Rýžová koule",
-                true, "sato", true, "Jídlo pro mnicha."
+                true, "sato", true, "Jídlo pro mnicha.", "Jídlo pro mnicha."
         );
 
         inventar.pridejPredmet(koule);
@@ -118,12 +118,12 @@ public class NPCTest {
     void testNespravnyPredmet() {
         Predmet klic = new Predmet(
                 "klic", "Bronzový klíč",
-                true, "dvere", true, "Starý klíč."
+                true, "dvere", true, "Starý klíč.", "Starý klíč."
         );
 
         Predmet kniha = new Predmet(
                 "kniha", "Chrámová kniha",
-                true, "nic", false, "Stará kniha."
+                true, "nic", false, "Stará kniha.", "Stará kniha."
         );
 
         Ukol ukol = new Ukol(
@@ -163,12 +163,12 @@ public class NPCTest {
     void testOpakovaneSplneniUkolu() {
         Predmet koule = new Predmet(
                 "koule", "Rýžová koule",
-                true, "sato", true, "Jídlo pro mnicha."
+                true, "sato", true, "Jídlo pro mnicha.", "Jídlo pro mnicha."
         );
 
         Predmet klic = new Predmet(
                 "klic", "Bronzový klíč",
-                true, "dvere", true, "Starý klíč."
+                true, "dvere", true, "Starý klíč.", "Starý klíč."
         );
 
         Ukol ukol = new Ukol(
@@ -214,7 +214,7 @@ public class NPCTest {
     void testZobrazeniDialogu() {
         Predmet klic = new Predmet(
                 "klic", "Bronzový klíč",
-                true, "dvere", true, "Starý klíč."
+                true, "dvere", true, "Starý klíč.", "Starý klíč."
         );
 
         Ukol ukol = new Ukol(
@@ -257,7 +257,7 @@ public class NPCTest {
     void testZahajeniUkoluDialogem() {
         Predmet klic = new Predmet(
                 "klic", "Bronzový klíč",
-                true, "dvere", true, "Starý klíč."
+                true, "dvere", true, "Starý klíč.", "Starý klíč."
         );
 
         Ukol ukol = new Ukol(
@@ -302,7 +302,7 @@ public class NPCTest {
     void testNeplatnaVolbaDialogu() {
         Predmet klic = new Predmet(
                 "klic", "Bronzový klíč",
-                true, "dvere", true, "Starý klíč."
+                true, "dvere", true, "Starý klíč.", "Starý klíč."
         );
 
         Ukol ukol = new Ukol(
@@ -336,6 +336,8 @@ public class NPCTest {
         prikaz.proved("sato", zahrada);
 
         String vysledek = prikaz.zpracujVolbu(99);
+        assertTrue(prikaz.zpracujVolbu(0).contains("Neplatná volba."));
+        assertTrue(prikaz.zpracujVolbu(-1).contains("Neplatná volba."));
 
         assertTrue(vysledek.contains("Neplatná volba."));
         assertTrue(vysledek.contains("1) Máš nějaký klíč?"));
@@ -347,7 +349,7 @@ public class NPCTest {
     void testUkonceniDialogu() {
         Predmet klic = new Predmet(
                 "klic", "Bronzový klíč",
-                true, "dvere", true, "Starý klíč."
+                true, "dvere", true, "Starý klíč.", "Starý klíč."
         );
 
         Ukol ukol = new Ukol(
@@ -396,7 +398,7 @@ public class NPCTest {
     void testZobrazeniStavuUkolu() {
         Predmet klic = new Predmet(
                 "klic", "Bronzový klíč",
-                true, "dvere", true, "Starý klíč."
+                true, "dvere", true, "Starý klíč.", "Starý klíč."
         );
 
         Ukol ukol = new Ukol(
@@ -467,4 +469,64 @@ public class NPCTest {
         assertNotNull(sato.getDialog(StavUkolu.ZAHAJEN));
         assertNotNull(sato.getDialog(StavUkolu.SPLNEN));
     }
-}*/
+
+
+    @Test
+    void testMluvBezJmena() {
+        Lokace zahrada = new Lokace(5, "Kamenná zahrada", "Zahrada chrámu.");
+        PrikazMluv prikaz = new PrikazMluv();
+
+        assertEquals("S kým chceš mluvit?", prikaz.proved("", zahrada));
+        assertEquals("S kým chceš mluvit?", prikaz.proved("   ", zahrada));
+        assertEquals("S kým chceš mluvit?", prikaz.proved(null, zahrada));
+        assertNull(prikaz.getAktivniPostava());
+    }
+
+    @Test
+    void testMluvSNepritomnouPostavou() {
+        Lokace zahrada = new Lokace(5, "Kamenná zahrada", "Zahrada chrámu.");
+        PrikazMluv prikaz = new PrikazMluv();
+
+        assertEquals("Tady s nikým takovým mluvit nemůžeš.",
+                prikaz.proved("sato", zahrada));
+        assertNull(prikaz.getAktivniPostava());
+    }
+
+    @Test
+    void testPostavaBezDialogu() {
+        Predmet klic = new Predmet("klic", "Bronzový klíč",
+                true, "dvere", true, "Starý klíč.", "Starý klíč.");
+        Ukol ukol = new Ukol("Přines Satovi rýžovou kouli", "koule", klic);
+        Postava sato = new Postava("sato", "Starý mnich Sato", "Hladový mnich.", ukol);
+        Lokace zahrada = new Lokace(5, "Kamenná zahrada", "Zahrada chrámu.");
+        zahrada.pridejPostavu(sato);
+        PrikazMluv prikaz = new PrikazMluv();
+
+        assertEquals("Tato postava s tebou nemá o čem mluvit.",
+                prikaz.proved("sato", zahrada));
+        assertNull(prikaz.getAktivniPostava());
+        assertEquals(StavUkolu.NEZAHAJEN, ukol.getStav());
+    }
+
+    @Test
+    void testPokracovaniDialoguBezZmenyUkolu() {
+        Predmet klic = new Predmet("klic", "Bronzový klíč",
+                true, "dvere", true, "Starý klíč.", "Starý klíč.");
+        Ukol ukol = new Ukol("Přines Satovi rýžovou kouli", "koule", klic);
+        Postava sato = new Postava("sato", "Starý mnich Sato", "Hladový mnich.", ukol);
+        Dialog dialog = new Dialog("Jsem hladový.");
+        dialog.pridejMoznost("Co se stalo?", "Chrám vyhořel.", "none");
+        sato.pridejDialog(StavUkolu.NEZAHAJEN, dialog);
+        Lokace zahrada = new Lokace(5, "Kamenná zahrada", "Zahrada chrámu.");
+        zahrada.pridejPostavu(sato);
+        PrikazMluv prikaz = new PrikazMluv();
+        prikaz.proved("sato", zahrada);
+
+        String vysledek = prikaz.zpracujVolbu(1);
+
+        assertTrue(vysledek.contains("Chrám vyhořel."));
+        assertTrue(vysledek.contains("1) Co se stalo?"));
+        assertSame(sato, prikaz.getAktivniPostava());
+        assertEquals(StavUkolu.NEZAHAJEN, ukol.getStav());
+    }
+}

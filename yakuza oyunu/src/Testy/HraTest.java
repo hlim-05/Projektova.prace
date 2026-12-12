@@ -43,7 +43,8 @@ class HraTest {
     @Test
     void doKryptyJePotrebaPochoden() {
         assertTrue(hra.zpracujPrikaz("jdi východ").contains("Jidelna"));
-        assertTrue(hra.zpracujPrikaz("prozkoumej skříňka").contains("našel"));
+        assertEquals("Skříňka. Na dně se ukrývá stará pochodeň.",
+                hra.zpracujPrikaz("prozkoumej skříňka"));
         assertEquals("Je tam tma, schody nevidíš.", hra.zpracujPrikaz("jdi dolů"));
         assertTrue(hra.zpracujPrikaz("vezmi pochodeň").contains("Vzal jsi"));
         assertEquals("Co chceš použít a na co?", hra.zpracujPrikaz("použij pochodeň"));
@@ -58,7 +59,8 @@ class HraTest {
         hra.zpracujPrikaz("jdi dolu");
         assertTrue(hra.zpracujPrikaz("jdi vychod 0000").contains("heslo"));
         assertTrue(hra.zpracujPrikaz("jdi vychod 1868").contains("Svatyne"));
-        hra.zpracujPrikaz("vezmi pecet svateho plamene");
+        assertTrue(hra.zpracujPrikaz("prozkoumej kostra").contains("pečeť"));
+        assertTrue(hra.zpracujPrikaz("vezmi pecet svateho plamene").contains("Vzal jsi"));
         hra.zpracujPrikaz("jdi zapad 1868");
         hra.zpracujPrikaz("jdi nahoru");
         hra.zpracujPrikaz("jdi zapad");
@@ -70,6 +72,7 @@ class HraTest {
     @Test
     void predaniPredmetuViceSlovy() {
         hra.zpracujPrikaz("jdi vychod");
+        assertTrue(hra.zpracujPrikaz("prozkoumej stul").contains("rýžová koule"));
         assertTrue(hra.zpracujPrikaz("vezmi rýžová koule").contains("Vzal jsi"));
         hra.zpracujPrikaz("jdi zapad");
         hra.zpracujPrikaz("jdi zapad");

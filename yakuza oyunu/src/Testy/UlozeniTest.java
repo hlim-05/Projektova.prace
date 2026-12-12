@@ -46,7 +46,8 @@ class UlozeniTest {
     void ukolKlicADverePoRestartu() {
         Hra hra = new Hra();
         hra.zpracujPrikaz("jdi vychod");
-        hra.zpracujPrikaz("vezmi koule");
+        hra.zpracujPrikaz("prozkoumej stul");
+        assertTrue(hra.zpracujPrikaz("vezmi koule").contains("Vzal jsi"));
         hra.zpracujPrikaz("jdi zapad");
         hra.zpracujPrikaz("jdi zapad");
         hra.zpracujPrikaz("mluv sato");
