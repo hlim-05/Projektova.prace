@@ -93,7 +93,6 @@ class InventarTest {
     }
 
     @Test
-    @Disabled("Známá regrese: prozkoumej zatím nehledá v inventáři. Ověřit po opravě nebo upřesnění zadání.")
     void prozkoumejPredmetVInventari() {
         inventar.vezmi("klic", lokace);
         assertEquals("Starý bronzový klíč.", inventar.prozkoumej("klic", lokace));

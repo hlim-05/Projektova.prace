@@ -56,6 +56,9 @@ public class Inventar {
     public String prozkoumej(String vec, Lokace lokace) {
         Predmet predmet = najdiPredmet(vec, lokace.getPredmety());
         if (predmet == null) {
+            predmet = najdiPredmet(vec, inventar);
+        }
+        if (predmet == null) {
             return "Nic takového tu není.";
         }
         if (!predmet.getProzkouman()) {
