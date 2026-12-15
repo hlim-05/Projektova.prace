@@ -53,14 +53,21 @@ public class Hra implements IHra {
         if (!Files.exists(SOUBOR_ULOZENI)) {
             return "Žádná uložená hra nebyla nalezena.";
         }
+
         try {
-            HerniPlan novyPlan = new HerniPlan();          // 1. výchozí svět z dat
-            UlozeniHry.nacti(novyPlan, SOUBOR_ULOZENI);    // 2. změny z uložené hry
-            zalozHru(novyPlan);                            // 3. teprve teď přepnout
-            return "Hra byla načtena.\n" + herniPlan.getAktualniLokace().dlouhyPopis();
+            nactiUlozenouHru();
+            return "Hra byla načtena.\n"
+                    + herniPlan.getAktualniLokace().dlouhyPopis();
         } catch (IOException | RuntimeException e) {
-            return "Uloženou hru se nepodařilo načíst, pokračuješ v původní hře. (" + e.getMessage() + ")";
+            return "Uloženou hru se nepodařilo načíst, pokračuješ v původní hře. ("
+                    + e.getMessage() + ")";
         }
+    }
+
+    public void nactiUlozenouHru() throws IOException {
+        HerniPlan novyPlan = new HerniPlan();
+        UlozeniHry.nacti(novyPlan, SOUBOR_ULOZENI);
+        zalozHru(novyPlan);
     }
 
     @Override
