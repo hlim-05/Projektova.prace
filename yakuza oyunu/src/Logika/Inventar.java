@@ -2,7 +2,8 @@ package Logika;
 
 import java.util.ArrayList;
 
-public class Inventar {
+public class
+Inventar {
     ArrayList<Predmet> inventar = new ArrayList<>();
 
     private final Promenne promenne;
