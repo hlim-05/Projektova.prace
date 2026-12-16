@@ -14,21 +14,19 @@ public class PrikazPouzij implements IPrikaz {
         }
 
         String vstup = String.join(" ", parametry);
-        int oddelovac = vstup.indexOf(" na ");
         Inventar inventar = herniPlan.getInventar();
         Lokace lokace = herniPlan.getAktualniLokace();
-        if (oddelovac >= 0) {
-            return inventar.pouzij(vstup.substring(0, oddelovac),
-                    vstup.substring(oddelovac + 4), lokace);
-        }
 
-        for (int mezera = vstup.lastIndexOf(' '); mezera > 0;
-             mezera = vstup.lastIndexOf(' ', mezera - 1)) {
-            String predmet = vstup.substring(0, mezera);
-            if (inventar.maPredmet(predmet)) {
-                return inventar.pouzij(predmet, vstup.substring(mezera + 1), lokace);
+        for (int i = vstup.length() - 1; i >= 0; i--) {
+            if (vstup.charAt(i) == ' ') {
+                String predmet = vstup.substring(0, i);
+                if (inventar.maPredmet(predmet)) {
+                    String cil = vstup.substring(i + 1);
+                    return inventar.pouzij(predmet, cil, lokace);
+                }
             }
         }
+
         return "Tento předmět nemáš.";
     }
 
