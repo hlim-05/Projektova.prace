@@ -65,7 +65,7 @@ class HraTest {
         hra.zpracujPrikaz("jdi nahoru");
         hra.zpracujPrikaz("jdi zapad");
         assertEquals("Zažehl jsi plamen na oltáři.",
-                hra.zpracujPrikaz("pouzij pecet svateho plamene na oltar"));
+                hra.zpracujPrikaz("pouzij pecet svateho plamene oltar"));
         assertTrue(hra.konecHry());
     }
 
