@@ -31,8 +31,9 @@ public class Napoveda implements IPrikaz {
         sb.append("- pouzij <predmet> <cil> : pouzije predmet, napr. pouzij pecet na oltar\n");
         sb.append("- mluv <postava>, dej <predmet> <postava>, ukol, konec\n");
         sb.append("- uloz, nacti : ulozi / nacte rozehranou hru\n");
-        sb.append("- napoveda : vypise tento seznam prikazu");
-        sb.append("- heslo <4 místný kód>: zadá heslo ke dveřím");
+        sb.append("- napoveda : vypise tento seznam prikazu\n");
+        sb.append("- heslo <4 místný kód>: zadá heslo ke dveřím\n");
+        sb.append("- konec: ukončí hru bez uložení");
 
         if (aktualniLokace != null) {
             sb.append("\n\nCo muzes udelat tady (").append(aktualniLokace.getNazev()).append("):\n");
