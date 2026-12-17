@@ -32,6 +32,7 @@ public class Napoveda implements IPrikaz {
         sb.append("- mluv <postava>, dej <predmet> <postava>, ukol, konec\n");
         sb.append("- uloz, nacti : ulozi / nacte rozehranou hru\n");
         sb.append("- napoveda : vypise tento seznam prikazu");
+        sb.append("- heslo <4 místný kód>: zadá heslo ke dveřím");
 
         if (aktualniLokace != null) {
             sb.append("\n\nCo muzes udelat tady (").append(aktualniLokace.getNazev()).append("):\n");
@@ -59,19 +60,19 @@ public class Napoveda implements IPrikaz {
                     sb.append("- az budes mit pecet, muzes ji pouzit na oltar (pouzij pecet oltar)");
                     break;
                 case 2:
-                    sb.append("- prozkoumej knihu a pokud mas klic, zkus odemknout dvere na vychod");
+                    sb.append("- prozkoumej knihu a pokud mas klic, automaticky se ti odemknout dvere na vychod");
                     break;
                 case 3:
                     sb.append("- prozkoumej denik na stole");
                     break;
                 case 4:
-                    sb.append("- zkus prohledat skrinku a pro cestu dolu do krypty budes potrebovat pochoden");
+                    sb.append("- zkus prohledat skrinku a pro cestu dolu do krypty budes potrebovat vzit pochoden");
                     break;
                 case 5:
                     sb.append("- v zahrade je mnich Sato");
                     break;
                 case 6:
-                    sb.append("- u dveří na východ zadej čtyřmístné heslo příkazem jdi vychod <heslo>");
+                    sb.append("- u dveří na východ zadej čtyřmístné heslo příkazem jdi vychod <heslo> nebo heslo <4 místný kód>");
                     break;
                 case 7:
                     sb.append("- vezmi pečeť ze svatého oltáře. Zpět se vrať příkazem jdi zapad <heslo>");
